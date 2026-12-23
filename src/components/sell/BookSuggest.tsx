@@ -156,7 +156,7 @@ export function BookSuggest({
         <div
           id={listId}
           role="listbox"
-          className="absolute left-0 top-[40px] z-30 max-h-[360px] w-[306px] overflow-y-auto border border-black bg-white shadow-[0_8px_24px_rgba(0,0,0,0.12)]"
+          className="absolute left-0 top-[40px] z-30 max-h-[360px] w-[306px] max-lg:top-[46px] max-lg:w-full overflow-y-auto border border-black bg-white shadow-[0_8px_24px_rgba(0,0,0,0.12)]"
         >
           {message ? (
             <p className="px-[12px] py-[12px] text-[12px] leading-[1.4] text-[#7c7c7c]">{message}</p>

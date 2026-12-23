@@ -127,7 +127,7 @@ const PHOTO_SLOTS = [
 ];
 
 const inputCls =
-  "sell-field h-[36px] w-[306px] border border-[#dfdfdf] bg-white px-[16px] text-[14px] leading-[16px] text-black placeholder:text-[#71717a] focus:border-black focus:outline-none";
+  "sell-field h-[36px] w-[306px] border border-[#dfdfdf] bg-white px-[16px] text-[14px] max-lg:h-[42px] max-lg:w-full max-lg:text-[16px] leading-[16px] text-black placeholder:text-[#71717a] focus:border-black focus:outline-none";
 
 type SellFormProps = {
   refs: SellRefs | null;
@@ -664,7 +664,7 @@ function TypeForm({
         if (t.getAttribute("aria-invalid") === "true")
           t.setAttribute("aria-invalid", "false");
       }}
-      className="mx-auto flex w-[636px] flex-col pb-[80px] pt-[80px]"
+      className="mx-auto flex w-[636px] flex-col pb-[80px] pt-[80px] max-lg:w-full max-lg:px-[16px] max-lg:pb-[56px] max-lg:pt-[32px]"
     >
       <div className="text-center text-black">
         <h1 className="trim-cap font-serif text-[32px] font-medium italic leading-[0.95] tracking-[-0.32px]">
@@ -678,7 +678,7 @@ function TypeForm({
       <div
         role="radiogroup"
         aria-label="Tip proizvoda"
-        className="relative mx-auto mt-[30px] h-[50px] w-[513px] overflow-clip rounded-[46px] bg-[#f5f5f5] shadow-[inset_0px_0px_4px_0px_rgba(0,0,0,0.07)]"
+        className="relative mx-auto mt-[30px] h-[50px] w-[513px] overflow-clip rounded-[46px] bg-[#f5f5f5] shadow-[inset_0px_0px_4px_0px_rgba(0,0,0,0.07)] max-lg:hidden"
       >
         {TYPES.filter((t) => t.type === type).map((t) => (
           <span
@@ -704,10 +704,28 @@ function TypeForm({
         ))}
       </div>
 
-      <Section title="Detalji proizvoda" className="mt-[70px]" gap={36}>
+      {/* Telefon: isti izbor tipa kao kapsula iznad, ali kao traka koja se lista prstom. */}
+      <div role="radiogroup" aria-label="Tip proizvoda" className="-mx-[16px] mt-[24px] overflow-x-auto px-[16px] [scrollbar-width:none] lg:hidden">
+        <div className="flex w-max gap-[4px] rounded-[46px] bg-[#f5f5f5] p-[6px] shadow-[inset_0px_0px_4px_0px_rgba(0,0,0,0.07)]">
+          {TYPES.map((t) => (
+            <button
+              key={t.type}
+              type="button"
+              role="radio"
+              aria-checked={t.type === type}
+              onClick={() => setType(t.type)}
+              className={`h-[38px] whitespace-nowrap rounded-[29px] px-[14px] text-[13px] font-medium ${t.type === type ? "bg-black text-white" : "text-black"}`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <Section title="Detalji proizvoda" className="mt-[70px] max-lg:mt-[40px]" gap={36}>
         <div
           key={type}
-          className="grid grid-cols-[306px_306px] gap-x-[24px] gap-y-[18px]"
+          className="grid grid-cols-[306px_306px] max-lg:grid-cols-1 gap-x-[24px] gap-y-[18px]"
         >
           <Select
             name="potkategorija"
@@ -727,7 +745,7 @@ function TypeForm({
           ) : (
             <span />
           )}
-          <div ref={bundleRef} className="col-span-2">
+          <div ref={bundleRef} className="col-span-2 max-lg:col-span-1">
             <p className="text-[14px] font-medium text-black">
               {type === "knjiga"
                 ? "Broj knjiga u paketu"
@@ -832,13 +850,13 @@ function TypeForm({
             e.target.value = "";
           }}
         />
-        <div ref={photoGridRef} className="relative h-[323px] w-[636px]">
+        <div ref={photoGridRef} className="relative h-[323px] w-[636px] max-lg:grid max-lg:h-auto max-lg:w-full max-lg:grid-cols-4 max-lg:gap-[8px]">
           {PHOTO_SLOTS.map((s, i) => {
             const photo = photos[i];
             return (
               <div
                 key={i}
-                className={`absolute overflow-clip bg-[#f5f6f8] ${i === 0 && photoError ? "border border-alert" : ""}`}
+                className={`absolute overflow-clip bg-[#f5f6f8] max-lg:relative max-lg:!left-0 max-lg:!top-0 max-lg:aspect-[3/4] max-lg:!h-auto max-lg:!w-auto ${i === 0 ? "max-lg:col-span-2 max-lg:row-span-2" : ""} ${i === 0 && photoError ? "border border-alert" : ""}`}
                 style={{ left: s.left, top: s.top, width: s.w, height: s.h }}
               >
                 {photo ? (
@@ -893,7 +911,7 @@ function TypeForm({
         </div>
       </Section>
 
-      <div className="mt-[60px] grid grid-cols-[306px_306px] gap-x-[24px] gap-y-[24px]">
+      <div className="mt-[60px] grid grid-cols-[306px_306px] max-lg:grid-cols-1 gap-x-[24px] gap-y-[24px]">
         <Field label="Naziv">
           <BookSuggest
             by="naslov"
@@ -963,7 +981,7 @@ function TypeForm({
                 alt=""
                 width={9}
                 height={18}
-                className="pointer-events-none absolute left-[290px] top-[9px]"
+                className="pointer-events-none absolute left-[290px] top-[9px] max-lg:left-auto max-lg:right-[12px]"
               />
             </div>
           </Field>
@@ -981,7 +999,7 @@ function TypeForm({
           </Field>
         )}
         {hasSummary && (
-          <div className="col-span-2">
+          <div className="col-span-2 max-lg:col-span-1">
             <Field
               label="Sažetak"
               optional
@@ -993,7 +1011,7 @@ function TypeForm({
                 onChange={(e) => setSummary(e.target.value)}
                 maxLength={5000}
                 placeholder="O čemu se radi u knjizi…"
-                className="sell-field block h-[124px] w-[636px] resize-none border border-[#dfdfdf] bg-white p-[16px] text-[14px] leading-[1.4] text-black placeholder:text-[#71717a] focus:border-black focus:outline-none"
+                className="sell-field block h-[124px] w-[636px] max-lg:w-full max-lg:text-[16px] resize-none border border-[#dfdfdf] bg-white p-[16px] text-[14px] leading-[1.4] text-black placeholder:text-[#71717a] focus:border-black focus:outline-none"
               />
             </Field>
             {AI_SUMMARY && summary.trim() === "" && (
@@ -1023,7 +1041,7 @@ function TypeForm({
             )}
           </div>
         )}
-        <div className="col-span-2">
+        <div className="col-span-2 max-lg:col-span-1">
           <Field
             label="Opis"
             info="Stanje proizvoda: oštećenja, tragovi korišćenja i sve što kupac treba da zna pre kupovine."
@@ -1033,7 +1051,7 @@ function TypeForm({
               required
               maxLength={5000}
               placeholder={EXAMPLES[type].description}
-              className="sell-field block h-[124px] w-[636px] resize-none border border-[#dfdfdf] bg-white p-[16px] text-[14px] leading-[1.4] text-black placeholder:text-[#71717a] focus:border-black focus:outline-none"
+              className="sell-field block h-[124px] w-[636px] max-lg:w-full max-lg:text-[16px] resize-none border border-[#dfdfdf] bg-white p-[16px] text-[14px] leading-[1.4] text-black placeholder:text-[#71717a] focus:border-black focus:outline-none"
             />
           </Field>
         </div>
@@ -1042,7 +1060,7 @@ function TypeForm({
       <Section title="Slanje i plaćanje" className="mt-[60px]" gap={28}>
         <div
           ref={shipRef}
-          className="grid grid-cols-[306px_306px] gap-x-[24px] gap-y-[24px]"
+          className="grid grid-cols-[306px_306px] max-lg:grid-cols-1 gap-x-[24px] gap-y-[24px]"
         >
           <CheckGroup
             label="Kako šalješ"
@@ -1085,10 +1103,10 @@ function TypeForm({
       </Section>
 
       <Section title="Cena proizvoda" className="mt-[60px]" gap={28}>
-        <div className="flex gap-[24px]">
+        <div className="flex gap-[24px] max-lg:flex-col max-lg:gap-[12px]">
           <label
             ref={priceRef}
-            className={`relative flex h-[49px] w-[306px] items-center border ${priceError ? "border-alert" : "border-black"}`}
+            className={`relative flex h-[49px] w-[306px] items-center border max-lg:w-full ${priceError ? "border-alert" : "border-black"}`}
           >
             <span className="ml-[9px] flex items-center text-[18px] font-semibold text-black">
               <span className="mr-[5px]">RSD</span>
@@ -1102,13 +1120,13 @@ function TypeForm({
                   setPriceError(false);
                 }}
                 placeholder="1000"
-                className="w-[220px] bg-transparent placeholder:text-[#b3b3b3] focus:outline-none"
+                className="w-[220px] bg-transparent placeholder:text-[#b3b3b3] focus:outline-none max-lg:w-full max-lg:min-w-0 max-lg:text-[16px]"
               />
             </span>
           </label>
           <fieldset
             ref={fixedRef}
-            className={`flex h-[49px] items-center gap-[20px] whitespace-nowrap border px-[12px] ${fixedError ? "border-alert" : "border-transparent"}`}
+            className={`flex h-[49px] items-center gap-[20px] whitespace-nowrap border px-[12px] max-lg:gap-[14px] max-lg:px-0 ${fixedError ? "border-alert" : "border-transparent"}`}
           >
             <legend className="sr-only">Fiksna cena</legend>
             <span className="text-[17px] font-semibold leading-[16px] text-black">
@@ -1146,7 +1164,7 @@ function TypeForm({
             ))}
           </fieldset>
         </div>
-        <p className="-mt-[16px] text-[12px] leading-[1.4] text-[#737373]">
+        <p className="-mt-[16px] text-[12px] leading-[1.4] text-[#737373] max-lg:mt-0">
           Ako izabereš Ne, kupci mogu da predlože drugu cenu.
         </p>
       </Section>
@@ -1257,13 +1275,13 @@ function Select({
   onChange?: (value: string) => void;
 }) {
   return (
-    <div className="relative h-[36px] w-[306px]">
+    <div className="relative h-[36px] w-[306px] max-lg:h-[42px] max-lg:w-full">
       <select
         name={name}
         required={required}
         defaultValue={defaultValue}
         onChange={onChange ? (e) => onChange(e.target.value) : undefined}
-        className="sell-field h-[36px] w-[306px] appearance-none border border-[#dfdfdf] bg-white pl-[11px] pr-[36px] text-[14px] leading-[16px] text-black focus:border-black focus:outline-none"
+        className="sell-field h-[36px] w-[306px] appearance-none border border-[#dfdfdf] bg-white pl-[11px] pr-[36px] text-[14px] max-lg:h-[42px] max-lg:w-full max-lg:text-[16px] leading-[16px] text-black focus:border-black focus:outline-none"
       >
         <option value="">{placeholder}</option>
         {options.map((o) => (
@@ -1277,7 +1295,7 @@ function Select({
         alt=""
         width={9}
         height={5}
-        className="pointer-events-none absolute left-[279px] top-[16px]"
+        className="pointer-events-none absolute left-[279px] top-[16px] max-lg:left-auto max-lg:right-[16px] max-lg:top-[19px]"
       />
     </div>
   );

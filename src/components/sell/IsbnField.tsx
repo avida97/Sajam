@@ -67,7 +67,7 @@ export function IsbnField({ className, onPick }: { className: string; onPick: (h
           <button
             type="button"
             onClick={() => setScanning(true)}
-            className="absolute right-[4px] top-[4px] flex h-[28px] items-center gap-[6px] bg-[#09090b] px-[10px] text-[11px] font-bold uppercase text-white"
+            className="absolute right-[4px] top-[4px] flex h-[28px] max-lg:top-[7px] items-center gap-[6px] bg-[#09090b] px-[10px] text-[11px] font-bold uppercase text-white"
           >
             <Image src="/icons/camera.svg" alt="" width={14} height={13} className="invert" />
             Skeniraj
@@ -77,7 +77,7 @@ export function IsbnField({ className, onPick }: { className: string; onPick: (h
             type="button"
             onClick={openQr}
             aria-expanded={showQr}
-            className="absolute right-[4px] top-[4px] flex h-[28px] items-center gap-[6px] bg-[#09090b] px-[10px] text-[11px] font-bold uppercase text-white"
+            className="absolute right-[4px] top-[4px] flex h-[28px] max-lg:top-[7px] items-center gap-[6px] bg-[#09090b] px-[10px] text-[11px] font-bold uppercase text-white"
           >
             <Image src="/icons/camera.svg" alt="" width={14} height={13} className="invert" />
             Skeniraj
@@ -86,7 +86,7 @@ export function IsbnField({ className, onPick }: { className: string; onPick: (h
       </BookSuggest>
 
       {showQr && (
-        <div className="absolute left-0 top-[44px] z-30 w-[306px] border border-[#dfdfdf] bg-white p-[16px] shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
+        <div className="absolute left-0 top-[44px] z-30 w-[306px] max-lg:w-full border border-[#dfdfdf] bg-white p-[16px] shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
           <p className="text-[14px] font-semibold leading-[1.3] text-black">Skeniraj bar-kod telefonom</p>
           <p className="mt-[6px] text-[12px] leading-[1.4] text-[#7c7c7c]">
             Skeniraj ovaj QR kod kamerom telefona. Otvoriće se ista forma, sa kamerom spremnom da pročita bar-kod
