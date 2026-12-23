@@ -31,7 +31,7 @@ as $$
 $$;
 
 -- Nepročitane poruke za imejl, jedan red po primaocu. Čeka se 10 minuta (možda je korisnik na sajtu),
--- starije od dana se preskaču, a ko je dobio imejl u poslednjih 30 minuta čeka sledeći krug.
+-- a starije od dana se preskaču.
 create or replace function public.pending_message_emails()
 returns table (user_id uuid, email text, display_name text, notification_ids bigint[], senders text[], titles text[])
 language sql
@@ -55,9 +55,13 @@ as $$
     and p.email_notifications
     and p.blocked_at is null
     and u.email is not null
+    -- Samo jedan imejl po razgovoru (V, 23. 12. 2026): ako je za taj razgovor već poslat imejl, a
+    -- korisnik ga još nije otvorio, nove poruke u njemu ne šalju novi imejl.
     and not exists (
       select 1 from public.notifications r
-      where r.user_id = n.user_id and r.type = 'nova_poruka' and r.emailed_at > now() - interval '30 minutes'
+      where r.user_id = n.user_id and r.type = 'nova_poruka'
+        and r.data->>'conversation_id' = n.data->>'conversation_id'
+        and r.emailed_at is not null and r.read_at is null
     )
   group by n.user_id, u.email, p.display_name;
 $$;

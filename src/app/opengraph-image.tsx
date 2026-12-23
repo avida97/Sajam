@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
 
 // Slika koja se prikazuje kad se link ka Sajmu podeli (Facebook, Viber, WhatsApp, X…).
 // Isti gradijent kao hero na početnoj.
-export const alt = "Sajam: knjige, ploče, igre i stripovi iz ruke u ruku";
+export const alt = "Sajam: Napravi mesta za još knjiga";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -37,7 +37,7 @@ export default async function OgImage() {
       >
         <div style={{ fontFamily: "Poppins", fontSize: 140, fontWeight: 700, letterSpacing: -4 }}>Sajam</div>
         <div style={{ fontSize: 44, marginTop: 12, maxWidth: 900, lineHeight: 1.2 }}>
-          Knjige, ploče, igre i stripovi iz ruke u ruku
+          Napravi mesta za još knjiga
         </div>
         <div
           style={{
