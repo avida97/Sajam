@@ -16,10 +16,10 @@ const VIDEO = [3, 7];
 // „Sajam novosti“ je uklonjen zajedno sa stranicom Mediji i novosti (odluka V 11. 11. 2026).
 export function ContactPage() {
   return (
-    <div className="pb-[120px]">
-      <section className="mx-auto flex w-[572px] flex-col items-center pt-[62px] text-center">
+    <div className="pb-[120px] max-lg:pb-[64px]">
+      <section className="mx-auto flex w-[572px] max-w-full flex-col items-center pt-[62px] text-center max-lg:px-[16px] max-lg:pt-[40px]">
         <MixedTitle parts={["Imaš ", { serif: "pitanje" }, "?", { br: true }, "Tu ", { serif: "smo" }, "."]} />
-        <p className="mt-[26px] w-[550px] text-[16px] font-medium leading-[1.4] text-[#666]">
+        <p className="mt-[26px] w-[550px] max-w-full text-[16px] font-medium leading-[1.4] text-[#666]">
           Većina odgovora je već u Centru za pomoć. Ako ne nađeš svoj, piši nam.
         </p>
         <ButtonPair
@@ -29,7 +29,7 @@ export function ContactPage() {
         />
       </section>
 
-      <div className="mt-[116px]">
+      <div className="mt-[116px] max-lg:mt-[48px]">
         <InfoCards
           expand
           cards={[
@@ -55,7 +55,7 @@ export function ContactPage() {
         />
       </div>
 
-      <section id="pratite" className="mt-[101px] flex scroll-mt-[40px] flex-col items-center text-center">
+      <section id="pratite" className="mt-[101px] flex scroll-mt-[40px] flex-col items-center text-center max-lg:mt-[64px] max-lg:px-[16px]">
         <p className="text-[16px] font-medium text-[#666]">Novosti, preporuke i priče iz sveta knjiga, muzike i igara</p>
         <MixedTitle as="h2" className="mt-[14px]" parts={["Prati ", { serif: "nas" }]} />
         {/* Hover (Figma „social icons components“ 839:17265): crni krug, bela ikonica i prsten. */}
@@ -73,15 +73,15 @@ export function ContactPage() {
           ))}
         </div>
         {/* Hover (Figma „INSTAGRAM IMAGES“ 842:17661): zamućenje, tamni sloj i ikonica objave. */}
-        <div className="mt-[47px] flex w-full justify-center gap-[10px] overflow-hidden">
+        <div className="mt-[47px] flex w-full justify-center gap-[10px] overflow-hidden max-lg:justify-start max-lg:overflow-x-auto max-lg:[scrollbar-width:none]">
           {STRIP.map((file, i) => (
-            <a key={i} href="#" aria-label="Objava na Instagramu" className="group relative size-[196px] shrink-0 overflow-hidden">
+            <a key={i} href="#" aria-label="Objava na Instagramu" className="group relative size-[196px] shrink-0 overflow-hidden max-lg:size-[140px]">
               <Image
                 src={`/images/kontakt/mreze-${file}.png`}
                 alt=""
                 width={196}
                 height={196}
-                className="size-[196px] max-w-none object-cover transition-[filter] duration-200 group-hover:blur-[4px]"
+                className="size-[196px] max-w-none object-cover max-lg:size-[140px] transition-[filter] duration-200 group-hover:blur-[4px]"
               />
               <span className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                 <Image src={VIDEO.includes(i) ? "/icons/play-white.svg" : "/icons/social-instagram.svg"} alt="" width={16} height={16} />

@@ -78,12 +78,12 @@ export function ContactForm({
     }`;
 
   return (
-    <div className="mx-auto flex max-w-site gap-[20px] px-[72px] pb-[18px] pt-[20px]">
-      <div className="min-h-[804px] w-[506px] shrink-0 rounded-[15px] bg-[#f5f6f8] px-[45px] pb-[45px] pt-[45px] text-black">
-        <h1 className="text-[37px] font-semibold leading-[1.1] tracking-[-1.5px]">
+    <div className="mx-auto flex max-w-site gap-[20px] px-[72px] pb-[18px] pt-[20px] max-lg:px-[12px] max-lg:pt-[12px]">
+      <div className="min-h-[804px] w-[506px] shrink-0 rounded-[15px] bg-[#f5f6f8] px-[45px] pb-[45px] pt-[45px] text-black max-lg:min-h-0 max-lg:w-full max-lg:shrink max-lg:px-[20px] max-lg:pb-[32px] max-lg:pt-[32px]">
+        <h1 className="text-[37px] font-semibold max-lg:text-[32px] leading-[1.1] tracking-[-1.5px]">
           Piši <span className="font-serif text-[42px] italic tracking-[-1.7px]">nam</span>
         </h1>
-        <p className="mt-[26px] text-[19px] leading-[1.4]">Javićemo se imejlom, zato prati svoje prijemno sanduče.</p>
+        <p className="mt-[26px] text-[19px] leading-[1.4] max-lg:mt-[16px] max-lg:text-[16px]">Javićemo se imejlom, zato prati svoje prijemno sanduče.</p>
 
         {state === "sent" ? (
           <div role="status" className="mt-[40px]">
@@ -95,7 +95,7 @@ export function ContactForm({
           </div>
         ) : (
           <form noValidate onSubmit={submit} className="mt-[30px]">
-            <div className="flex gap-[25px]">
+            <div className="flex gap-[25px] max-lg:flex-col max-lg:gap-[31px]">
               <input aria-label="Ime" aria-required aria-invalid={invalid.has("firstName")} placeholder="Ime *" value={form.firstName} onChange={set("firstName")} maxLength={80} autoComplete="given-name" className={field("firstName")} />
               <input aria-label="Prezime" placeholder="Prezime" value={form.lastName} onChange={set("lastName")} maxLength={80} autoComplete="family-name" className={field("lastName")} />
             </div>
@@ -119,7 +119,7 @@ export function ContactForm({
 
             <fieldset className="mt-[26px]">
               <legend className="text-[14px]">Sa čime možemo da ti pomognemo?</legend>
-              <div className="mt-[18px] grid grid-cols-2 gap-x-[25px] gap-y-[18px]">
+              <div className="mt-[18px] grid grid-cols-2 gap-x-[25px] gap-y-[18px] max-lg:grid-cols-1">
                 {topicList.map((t) => (
                   <label key={t.value} className="flex cursor-pointer items-start gap-[15px] text-[16px]">
                     <input
@@ -157,7 +157,7 @@ export function ContactForm({
         )}
       </div>
 
-      <div className="relative min-h-[804px] w-[770px] overflow-hidden rounded-[15px]">
+      <div className="relative min-h-[804px] w-[770px] overflow-hidden rounded-[15px] max-lg:hidden">
         <Image src="/images/kontakt/forma.png" alt="" fill sizes="770px" className="object-cover" priority />
       </div>
     </div>

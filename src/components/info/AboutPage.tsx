@@ -23,14 +23,14 @@ const FAQ = [
 
 function Title({ parts, size = 56, className = "", as: Tag = "h2" }: { parts: Array<string | { s: string } | { br: true }>; size?: number; className?: string; as?: "h1" | "h2" }) {
   return (
-    <Tag className={`font-semibold leading-[1.05] ${className}`} style={{ fontSize: size, letterSpacing: -size * 0.05 }}>
+    <Tag className={`font-semibold leading-[1.05] ${className}`} style={{ fontSize: `clamp(${Math.round(size * 0.55)}px, ${(size / 14.4).toFixed(2)}vw, ${size}px)`, letterSpacing: "-0.05em" }}>
       {parts.map((p, i) =>
         typeof p === "string" ? (
           <span key={i}>{p}</span>
         ) : "br" in p ? (
           <br key={i} />
         ) : (
-          <span key={i} className="font-serif italic" style={{ fontSize: size * 1.15, letterSpacing: -size * 0.04 }}>
+          <span key={i} className="font-serif italic" style={{ fontSize: "1.15em", letterSpacing: "-0.035em" }}>
             {p.s}
           </span>
         ),
@@ -82,7 +82,7 @@ function GradientBox({ children, className = "", inner = "" }: { children: React
 
 function Opener({ eyebrow = "O nama" }: { eyebrow?: string }) {
   return (
-    <section className="mx-auto max-w-[980px] px-[24px] pt-[90px] text-center">
+    <section className="mx-auto max-w-[980px] px-[24px] pt-[90px] text-center max-lg:px-[16px] max-lg:pt-[48px]">
       <Reveal>
         <p className="text-[13px] font-semibold uppercase tracking-[2px] text-[#7c7c7c]">{eyebrow}</p>
         <Title as="h1" className="mt-[22px]" size={64} parts={["Stvari koje ", { s: "volimo" }, " zaslužuju", { br: true }, "drugi ", { s: "život" }]} />
@@ -108,13 +108,13 @@ function WhyText() {
 
 function Why() {
   return (
-    <section className="mx-auto mt-[120px] grid max-w-site grid-cols-[1fr_520px] items-center gap-[80px] px-[182px]">
+    <section className="mx-auto mt-[120px] grid max-w-site grid-cols-[1fr_520px] items-center gap-[80px] px-[182px] max-lg:mt-[64px] max-lg:grid-cols-1 max-lg:gap-[32px] max-lg:px-[16px]">
       <Reveal>
         <WhyText />
       </Reveal>
       <Reveal delay={150}>
-        <div className="relative h-[420px] overflow-hidden rounded-[20px]">
-          <Image src="/images/blog/vinil-boja.png" alt="Police sa pločama" fill sizes="520px" className="object-cover" />
+        <div className="relative h-[420px] overflow-hidden rounded-[20px] max-lg:h-[260px]">
+          <Image src="/images/blog/vinil-boja.png" alt="Police sa pločama" fill sizes="(max-width: 1023px) 100vw, 520px" className="object-cover" />
         </div>
       </Reveal>
     </section>
@@ -124,7 +124,7 @@ function Why() {
 function Faq({ className = "" }: { className?: string }) {
   const [open, setOpen] = useState(0);
   return (
-    <section className={`mx-auto grid max-w-site grid-cols-[360px_1fr] gap-[80px] px-[182px] ${className}`}>
+    <section className={`mx-auto grid max-w-site grid-cols-[360px_1fr] gap-[80px] px-[182px] max-lg:grid-cols-1 max-lg:gap-[32px] max-lg:px-[16px] ${className}`}>
       <Reveal>
         <Title parts={["Česta ", { s: "pitanja" }]} size={44} />
         <p className="mt-[16px] text-[15px] leading-[1.6] text-[#666]">Sve ostalo je u Centru za pomoć.</p>
@@ -162,13 +162,13 @@ function Faq({ className = "" }: { className?: string }) {
 // „Šta nam je važno“ (V 13. 11. 2026, predlog 2): misija kao veliki citat na gradijentu.
 function Important() {
   return (
-    <section className="mx-auto mt-[120px] max-w-site px-[72px]">
+    <section className="mx-auto mt-[120px] max-w-site px-[72px] max-lg:mt-[64px] max-lg:px-[12px]">
       <Reveal>
-        <GradientBox className="px-[100px] py-[100px] text-center" inner="flex flex-col items-center">
+        <GradientBox className="px-[100px] py-[100px] text-center max-lg:px-[20px] max-lg:py-[56px]" inner="flex flex-col items-center">
           <p className="text-[13px] font-semibold uppercase tracking-[2px] text-black/60">Šta nam je važno</p>
-          <p className="mt-[28px] max-w-[900px] text-[44px] font-semibold leading-[1.15] tracking-[-2px]">
-            Da <span className="font-serif text-[50px] italic">knjigoljupci</span> i{" "}
-            <span className="font-serif text-[50px] italic">knjigofili</span> imaju svoje mesto na internetu.
+          <p className="mt-[28px] max-w-[900px] text-[44px] font-semibold leading-[1.15] tracking-[-2px] max-lg:text-[28px] max-lg:tracking-[-1px]">
+            Da <span className="font-serif text-[50px] italic max-lg:text-[32px]">knjigoljupci</span> i{" "}
+            <span className="font-serif text-[50px] italic max-lg:text-[32px]">knjigofili</span> imaju svoje mesto na internetu.
           </p>
           <p className="mt-[28px] max-w-[620px] text-[16px] leading-[1.7] text-black/70">
             Ovde knjige, ploče, igre i stripovi prelaze iz ruke u ruku.
@@ -209,14 +209,14 @@ export function AboutPage() {
       <Important />
 
       {/* Kako radi */}
-      <section className="mx-auto mt-[120px] max-w-site px-[72px]">
+      <section className="mx-auto mt-[120px] max-w-site px-[72px] max-lg:mt-[64px] max-lg:px-[16px]">
         <Title parts={["Kako ", { s: "funkcioniše" }]} size={44} className="text-center" />
-        <div className="mt-[50px] grid grid-cols-3 gap-[20px]">
+        <div className="mt-[50px] grid grid-cols-3 gap-[20px] max-lg:mt-[28px] max-lg:grid-cols-1 max-lg:gap-[12px]">
           {STEPS.map((s, i) => (
             <Reveal key={s.title} delay={i * 120}>
-              <div onMouseMove={dodge} onMouseLeave={undodge} className="group relative h-[320px] overflow-hidden rounded-[20px] bg-[#f5f6f8] p-[34px]">
+              <div onMouseMove={dodge} onMouseLeave={undodge} className="group relative h-[320px] overflow-hidden rounded-[20px] bg-[#f5f6f8] p-[34px] max-lg:h-[240px] max-lg:p-[24px]">
                 <h3 className="text-[24px] font-semibold tracking-[-0.5px]">{s.title}</h3>
-                <p className="mt-[12px] w-[250px] text-[14px] leading-[1.6] text-[#555]">{s.body}</p>
+                <p className="mt-[12px] w-[250px] max-w-[60%] text-[14px] leading-[1.6] text-[#555]">{s.body}</p>
                 <Link href={s.href} className="relative z-10 mt-[16px] inline-block text-[12px] font-semibold underline-offset-4 hover:underline">
                   {s.link} →
                 </Link>
@@ -236,11 +236,11 @@ export function AboutPage() {
         </div>
       </section>
 
-      <Faq className="mt-[120px]" />
+      <Faq className="mt-[120px] max-lg:mt-[64px]" />
 
-      <section className="mx-auto mt-[120px] max-w-site px-[182px]">
+      <section className="mx-auto mt-[120px] max-w-site px-[182px] max-lg:mt-[64px] max-lg:px-[16px]">
         <Reveal>
-          <div className="flex items-center justify-between gap-[60px] rounded-[20px] bg-[#f5f6f8] px-[56px] py-[50px]">
+          <div className="flex items-center justify-between gap-[60px] rounded-[20px] bg-[#f5f6f8] px-[56px] py-[50px] max-lg:flex-col max-lg:items-start max-lg:gap-[24px] max-lg:px-[24px] max-lg:py-[32px]">
             <div>
               <Title parts={["Sajam pravimo ", { s: "zajedno" }]} size={36} />
               <p className="mt-[14px] max-w-[560px] text-[15px] leading-[1.6] text-[#555]">

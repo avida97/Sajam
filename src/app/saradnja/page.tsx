@@ -9,10 +9,10 @@ const FORM = "/kontakt/forma?tema=saradnja";
 // dizajna, pa je složena od delova stranica Kontakt i O nama, za Ankin pregled.
 export default function PartnersPage() {
   return (
-    <div className="pb-[120px]">
-      <section className="mx-auto flex w-[640px] flex-col items-center pt-[62px] text-center">
+    <div className="pb-[120px] max-lg:pb-[64px]">
+      <section className="mx-auto flex w-[640px] max-w-full flex-col items-center pt-[62px] text-center max-lg:px-[16px] max-lg:pt-[40px]">
         <MixedTitle parts={["Rastimo ", { serif: "zajedno" }]} />
-        <p className="mt-[26px] w-[580px] text-[16px] font-medium leading-[1.4] text-[#666]">
+        <p className="mt-[26px] w-[580px] max-w-full text-[16px] font-medium leading-[1.4] text-[#666]">
           Knjižare, antikvarijati, izdavači, prodavnice ploča i igara ili brendovi koji vole isto što i naši čitaoci:
           na Sajmu vas pronalaze ljudi koji traže baš ono što imate.
         </p>
@@ -23,7 +23,7 @@ export default function PartnersPage() {
         />
       </section>
 
-      <div className="mt-[116px]">
+      <div className="mt-[116px] max-lg:mt-[48px]">
         <InfoCards
           cards={[
             {
@@ -45,10 +45,10 @@ export default function PartnersPage() {
         />
       </div>
 
-      <section className="mt-[101px] flex flex-col items-center text-center">
+      <section className="mt-[101px] flex flex-col items-center text-center max-lg:mt-[64px] max-lg:px-[16px]">
         <p className="text-[16px] font-medium text-[#666]">Oglasi su trenutno bez naknade i bez provizije</p>
         <MixedTitle as="h2" className="mt-[14px]" parts={["Imate ", { serif: "ideju" }, "?"]} />
-        <p className="mt-[20px] w-[480px] text-[16px] leading-[1.4] text-[#666]">
+        <p className="mt-[20px] w-[480px] max-w-full text-[16px] leading-[1.4] text-[#666]">
           Napišite nam ko ste i šta biste voleli da radimo zajedno. Javljamo se imejlom.
         </p>
         <ButtonPair

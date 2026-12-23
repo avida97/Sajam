@@ -19,19 +19,19 @@ export default async function BlogPage({ searchParams }: Props) {
   const href = (k?: string) => (k ? `/blog?kategorija=${k}#spisak` : "/blog#spisak");
 
   return (
-    <div className="pb-[120px]">
-      <section className="mx-auto max-w-site pt-[80px]">
+    <div className="pb-[120px] max-lg:pb-[64px]">
+      <section className="mx-auto max-w-site pt-[80px] max-lg:pt-[40px]">
         <BlogHeading />
-        <div className="mt-[60px]">
+        <div className="mt-[60px] max-lg:mt-[32px]">
           <BlogFeatured posts={BLOG_POSTS.slice(0, 4)} />
         </div>
       </section>
 
-      <section id="spisak" className="mx-auto mt-[156px] max-w-site scroll-mt-[20px]">
-        <div className="flex justify-center">
+      <section id="spisak" className="mx-auto mt-[156px] max-w-site scroll-mt-[20px] max-lg:mt-[64px]">
+        <div className="flex justify-center max-lg:justify-start max-lg:overflow-x-auto max-lg:px-[16px] max-lg:[scrollbar-width:none]">
           <SubcategoryTabs
             label="Kategorije blogova"
-            className="w-[1146px]"
+            className="w-[1146px] max-lg:w-max max-lg:gap-[4px]"
             items={[
               { href: href(), name: "Svi blogovi", active: !category },
               ...BLOG_CATEGORIES.map((c) => ({ href: href(c.slug), name: c.name, active: c.slug === category?.slug })),
@@ -40,7 +40,7 @@ export default async function BlogPage({ searchParams }: Props) {
         </div>
 
         {list.length ? (
-          <div className="mx-[72px] mt-[80px] grid grid-cols-[repeat(4,306px)] gap-x-[24px] gap-y-[50px]">
+          <div className="mx-[72px] mt-[80px] grid grid-cols-[repeat(4,306px)] gap-x-[24px] gap-y-[50px] max-lg:mx-[16px] max-lg:mt-[32px] max-lg:grid-cols-1 max-lg:gap-y-[32px]">
             {list.slice(0, shown).map((p) => (
               <BlogCard key={p.slug} post={p} />
             ))}

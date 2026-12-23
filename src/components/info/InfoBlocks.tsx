@@ -15,14 +15,14 @@ export function MixedTitle({
   className?: string;
 }) {
   return (
-    <Tag className={`text-center text-[48px] font-semibold leading-[1.1] tracking-[-2.4px] text-black ${className}`}>
+    <Tag className={`text-center text-[48px] font-semibold leading-[1.1] tracking-[-2.4px] text-black max-lg:text-[34px] max-lg:tracking-[-1.5px] ${className}`}>
       {parts.map((p, i) =>
         typeof p === "string" ? (
           <span key={i}>{p}</span>
         ) : "br" in p ? (
           <br key={i} />
         ) : (
-          <span key={i} className="font-serif text-[56px] italic tracking-[-2.8px]">
+          <span key={i} className="font-serif text-[56px] italic tracking-[-2.8px] max-lg:text-[40px] max-lg:tracking-[-1.8px]">
             {p.serif}
           </span>
         ),
@@ -43,7 +43,7 @@ export function ButtonPair({
   // Kad je zadato `active`, dugmad rade kao prekidač: aktivno je crno.
   const dark = (b: { active?: boolean }, fallback: boolean) => (b.active === undefined ? fallback : b.active);
   return (
-    <div className={`flex justify-center gap-[10px] ${className}`}>
+    <div className={`flex justify-center gap-[10px] max-lg:flex-wrap ${className}`}>
       {[
         { ...primary, d: dark(primary, true) },
         { ...secondary, d: dark(secondary, false) },
@@ -74,11 +74,11 @@ export function InfoCards({
   expand?: boolean;
 }) {
   return (
-    <div className="info-cards mx-auto flex max-w-site justify-center gap-[24px] px-[72px]">
+    <div className="info-cards mx-auto flex max-w-site justify-center gap-[24px] px-[72px] max-lg:flex-col max-lg:gap-[12px] max-lg:px-[16px]">
       {cards.map((c) => (
         <div
           key={c.title}
-          className={`info-card group/card relative flex h-[267px] w-[416px] shrink-0 flex-col overflow-hidden rounded-[20px] bg-[#f5f6f8] px-[20px] pb-[30px] pt-[30px] text-black ${
+          className={`info-card group/card relative flex h-[267px] w-[416px] shrink-0 flex-col max-lg:h-auto max-lg:min-h-[200px] max-lg:!w-full overflow-hidden rounded-[20px] bg-[#f5f6f8] px-[20px] pb-[30px] pt-[30px] text-black ${
             expand
               ? "transition-[width] duration-300 ease-out [.info-cards:has(>.info-card:hover)_&]:w-[306px] hover:!w-[636px]"
               : ""

@@ -13,7 +13,7 @@ export const blogHref = (p: BlogPost) => `/blog/${p.slug}`;
 
 export function BlogHeading({ children }: { children?: React.ReactNode }) {
   return (
-    <div className="mx-auto flex w-[572px] flex-col items-center text-center">
+    <div className="mx-auto flex w-[572px] max-w-full flex-col items-center px-[16px] text-center">
       <p className="trim-cap text-[16px] font-medium leading-[0.95] tracking-[-0.64px] text-[#7c7c7c]">
         Saznaj šta vredi kupiti, kako izabrati i gde ih pronaći
       </p>
@@ -47,20 +47,20 @@ const TILES = [
 export function BlogHomeSection({ posts }: { posts: BlogPost[] }) {
   if (posts.length < TILES.length) return null;
   return (
-    <section className="mx-auto h-[978px] max-w-site pt-[50px]">
+    <section className="mx-auto h-[978px] max-w-site pt-[50px] max-lg:h-auto max-lg:pb-[24px]">
       <BlogHeading>
         <MainButton href="/blog" size="md" className="mt-[35px]">
           Istraži još blogova
         </MainButton>
       </BlogHeading>
-      <div className="relative mx-auto mt-[60px] h-[651px] w-[856px]">
+      <div className="relative mx-auto mt-[60px] h-[651px] w-[856px] max-lg:mt-[32px] max-lg:flex max-lg:h-auto max-lg:w-auto max-lg:flex-col max-lg:gap-[12px] max-lg:px-[16px]">
         {TILES.map((t, i) => {
           const p = posts[i];
           return (
             <Link
               key={p.slug}
               href={blogHref(p)}
-              className="group absolute overflow-hidden rounded-[20px] bg-[#f5f6f8] text-white"
+              className="group absolute overflow-hidden rounded-[20px] bg-[#f5f6f8] text-white max-lg:relative max-lg:!left-0 max-lg:!top-0 max-lg:!h-[220px] max-lg:!w-full"
               style={{ left: t.left, top: t.top, width: t.w, height: t.h }}
             >
               <Image
@@ -72,7 +72,7 @@ export function BlogHomeSection({ posts }: { posts: BlogPost[] }) {
               />
               <span className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/0 to-black/0" />
               <span
-                className="absolute left-[25px] right-[25px] transition-transform duration-300 ease-out group-hover:-translate-y-[69px]"
+                className="absolute left-[25px] right-[25px] transition-transform duration-300 ease-out group-hover:-translate-y-[69px] max-lg:!top-auto max-lg:bottom-[20px] max-lg:group-hover:translate-y-0"
                 style={{ top: t.h - 56 }}
               >
                 <span className="line-clamp-2 text-[18px] font-semibold leading-[1.2]">{p.title}</span>
@@ -96,10 +96,10 @@ export function BlogFeatured({ posts }: { posts: BlogPost[] }) {
   const [main, ...side] = posts;
   if (!main) return null;
   return (
-    <div className="mx-auto flex w-[1076px] gap-[13px]">
-      <Link href={blogHref(main)} className="group block w-[564px] shrink-0">
+    <div className="mx-auto flex w-[1076px] gap-[13px] max-lg:w-auto max-lg:flex-col max-lg:gap-[28px] max-lg:px-[16px]">
+      <Link href={blogHref(main)} className="group block w-[564px] shrink-0 max-lg:w-auto">
         <span className="relative block h-[262px] overflow-hidden rounded-[20px] bg-[#f5f6f8]">
-          <Image src={main.image} alt="" fill sizes="564px" className={`object-cover ${GRAY}`} priority />
+          <Image src={main.image} alt="" fill sizes="(max-width: 1023px) 100vw, 564px" className={`object-cover ${GRAY}`} priority />
         </span>
         <span className="mt-[12px] block pl-px">
           <Tag post={main} />
@@ -107,15 +107,15 @@ export function BlogFeatured({ posts }: { posts: BlogPost[] }) {
         <span className="mt-[18px] block text-[20px] font-semibold leading-[1.2] text-black">{main.title}</span>
         <span className="mt-[14px] line-clamp-3 text-[13px] leading-[1.4] text-[#666]">{main.excerpt}</span>
       </Link>
-      <div className="flex w-[499px] flex-col gap-[13px]">
+      <div className="flex w-[499px] flex-col gap-[13px] max-lg:w-auto">
         {side.slice(0, 3).map((p) => (
           <Link key={p.slug} href={blogHref(p)} className="group flex h-[129px] gap-[13px]">
-            <span className="relative block h-[129px] w-[171px] shrink-0 overflow-hidden rounded-[15px] bg-[#f5f6f8]">
+            <span className="relative block h-[129px] w-[171px] shrink-0 max-lg:h-[100px] max-lg:w-[120px] overflow-hidden rounded-[15px] bg-[#f5f6f8]">
               <Image src={p.image} alt="" fill sizes="171px" className={`object-cover ${GRAY}`} />
             </span>
             <span className="min-w-0">
               <Tag post={p} />
-              <span className="mt-[12px] line-clamp-3 text-[18px] font-semibold leading-[1.2] text-black">{p.title}</span>
+              <span className="mt-[12px] line-clamp-3 text-[18px] font-semibold max-lg:text-[15px] leading-[1.2] text-black">{p.title}</span>
             </span>
           </Link>
         ))}
@@ -126,9 +126,9 @@ export function BlogFeatured({ posts }: { posts: BlogPost[] }) {
 
 export function BlogCard({ post }: { post: BlogPost }) {
   return (
-    <Link href={blogHref(post)} className="group block w-[306px]">
+    <Link href={blogHref(post)} className="group block w-[306px] max-lg:w-auto">
       <span className="relative block h-[229px] overflow-hidden rounded-[11px] border-[0.7px] border-black/10 bg-[#f5f6f8]">
-        <Image src={post.image} alt="" fill sizes="306px" className={`object-cover ${GRAY}`} />
+        <Image src={post.image} alt="" fill sizes="(max-width: 1023px) 100vw, 306px" className={`object-cover ${GRAY}`} />
       </span>
       <span className="mt-[24px] block text-[15px] font-semibold leading-[1.2] text-black">{post.title}</span>
       <span className="mt-[7px] line-clamp-3 text-[13px] leading-[1.5] text-[#666]">{post.excerpt}</span>

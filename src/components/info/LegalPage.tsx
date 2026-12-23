@@ -7,8 +7,8 @@ import Link from "next/link";
 export function LegalPage({ doc }: { doc: LegalDoc }) {
   const links = doc.sections.map((s) => ({ id: headingId(s.heading), label: s.heading }));
   return (
-    <div className="mx-auto max-w-site px-[182px] pb-[110px] pt-[81px] text-black">
-      <nav aria-label="Pravila" className="flex items-center gap-[20px] text-[11px] text-[#666]">
+    <div className="mx-auto max-w-site px-[182px] pb-[110px] pt-[81px] text-black max-lg:px-[16px] max-lg:pb-[64px] max-lg:pt-[20px]">
+      <nav aria-label="Pravila" className="flex items-center gap-[20px] text-[11px] text-[#666] max-lg:flex-wrap max-lg:gap-x-[16px] max-lg:gap-y-[8px]">
         {LEGAL_DOCS.map((d) => (
           <Link
             key={d.slug}
@@ -21,14 +21,14 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
         ))}
       </nav>
 
-      <div className="mt-[50px] flex gap-[134px]">
-        <aside className="w-[196px] shrink-0">
+      <div className="mt-[50px] flex gap-[134px] max-lg:mt-[24px] max-lg:flex-col-reverse max-lg:gap-[48px]">
+        <aside className="w-[196px] shrink-0 max-lg:w-auto">
           <p className="text-[16px] font-semibold">Brzi linkovi</p>
           <QuickLinks links={links} />
         </aside>
 
-        <article className="w-[746px] min-w-0">
-          <h1 className="text-[32px] font-semibold leading-[1.2]">{doc.title}</h1>
+        <article className="w-[746px] min-w-0 max-lg:w-auto">
+          <h1 className="text-[32px] font-semibold leading-[1.2] max-lg:text-[26px]">{doc.title}</h1>
           <p className="mt-[8px] text-[12px] text-[#666]">Poslednja izmena: {doc.updated}</p>
           <p className="mt-[16px] text-[16px] leading-[1.5] text-[#666]">{doc.intro}</p>
           {doc.sections.map((s) => (

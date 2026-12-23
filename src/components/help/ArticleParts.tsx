@@ -21,7 +21,7 @@ export function QuickLinks({ links }: { links: Array<{ id: string; label: string
   }, [links]);
 
   return (
-    <ul className="mt-[50px] flex flex-col gap-[20px] border-l border-[#e1e1e1] text-[14px] leading-[20px]">
+    <ul className="mt-[50px] flex flex-col gap-[20px] max-lg:mt-[20px] border-l border-[#e1e1e1] text-[14px] leading-[20px]">
       {links.map((l) => (
         <li key={l.id}>
           <a

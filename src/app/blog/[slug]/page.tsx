@@ -26,8 +26,8 @@ export default async function BlogPostPage({ params }: Props) {
   const crumb = <Image src="/icons/breadcrumb.svg" alt="" width={4} height={8} />;
 
   return (
-    <article className="pb-[110px] text-black">
-      <div className="mx-auto w-[856px] pt-[80px]">
+    <article className="pb-[110px] text-black max-lg:pb-[64px]">
+      <div className="mx-auto w-[856px] pt-[80px] max-lg:w-auto max-lg:px-[16px] max-lg:pt-[20px]">
         <nav aria-label="Putanja" className="flex items-center gap-[8px] text-[11px] text-[#666]">
           <Link href="/blog" className="hover:text-black">
             Blogovi
@@ -40,8 +40,8 @@ export default async function BlogPostPage({ params }: Props) {
           <span className="truncate">{post.title}</span>
         </nav>
 
-        <h1 className="mt-[40px] text-[39px] font-semibold leading-[1.3] tracking-[-0.78px]">{post.title}</h1>
-        <div className="mt-[25px] flex h-[39px] items-center justify-between">
+        <h1 className="mt-[40px] text-[39px] font-semibold max-lg:mt-[24px] max-lg:text-[28px] leading-[1.3] tracking-[-0.78px]">{post.title}</h1>
+        <div className="mt-[25px] flex h-[39px] items-center justify-between max-lg:h-auto max-lg:flex-wrap max-lg:gap-[12px]">
           <div className="flex items-center gap-[8px]">
             <span className="flex size-[39px] items-center justify-center rounded-full bg-black text-[16px] font-semibold text-white">
               S
@@ -60,19 +60,19 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
         </div>
 
-        <div className="relative mt-[80px] h-[398px] overflow-hidden rounded-[20px] bg-[#f5f6f8]">
-          <Image src={post.hero} alt="" fill sizes="856px" className="object-cover" priority />
+        <div className="relative mt-[80px] h-[398px] overflow-hidden rounded-[20px] bg-[#f5f6f8] max-lg:mt-[32px] max-lg:h-[220px]">
+          <Image src={post.hero} alt="" fill sizes="(max-width: 1023px) 100vw, 856px" className="object-cover" priority />
         </div>
       </div>
 
       <div className="mt-[40px] flex flex-col gap-[40px]">
         {post.blocks.map((b, i) =>
           b.type === "image" ? (
-            <div key={i} className="relative mx-auto h-[420px] w-full max-w-site">
+            <div key={i} className="relative mx-auto h-[420px] w-full max-w-site max-lg:h-[240px]">
               <Image src={b.src} alt={b.alt} fill sizes="1440px" className="object-cover" />
             </div>
           ) : b.type === "cta" ? (
-            <div key={i} className="mx-auto flex h-[116px] w-[856px] items-center justify-between rounded-[4px] bg-black px-[28px] text-white">
+            <div key={i} className="mx-auto flex h-[116px] w-[856px] items-center justify-between rounded-[4px] bg-black px-[28px] text-white max-lg:mx-[16px] max-lg:h-auto max-lg:w-auto max-lg:flex-col max-lg:items-start max-lg:gap-[20px] max-lg:px-[20px] max-lg:py-[24px]">
               <div>
                 <p className="font-serif text-[32px] font-semibold italic leading-none">{b.title}</p>
                 <p className="mt-[16px] text-[14px] font-light leading-none">{b.text}</p>
@@ -85,8 +85,8 @@ export default async function BlogPostPage({ params }: Props) {
               </Link>
             </div>
           ) : (
-            <section key={i} className="mx-auto w-[856px]">
-              <h2 className="text-[32px] font-bold italic leading-[1.2] tracking-[-0.32px]">{b.heading}</h2>
+            <section key={i} className="mx-auto w-[856px] max-lg:w-auto max-lg:px-[16px]">
+              <h2 className="text-[32px] font-bold italic max-lg:text-[24px] leading-[1.2] tracking-[-0.32px]">{b.heading}</h2>
               {b.paragraphs.map((p, k) => (
                 <p key={k} className={`${k ? "mt-[24px]" : "mt-[25px]"} text-[16px] leading-[1.5] text-[#666]`}>
                   {p}
@@ -98,11 +98,11 @@ export default async function BlogPostPage({ params }: Props) {
       </div>
 
       {related.length > 0 && (
-        <section className="mx-auto mt-[206px] max-w-site px-[72px]">
+        <section className="mx-auto mt-[206px] max-w-site px-[72px] max-lg:mt-[80px] max-lg:px-[16px]">
           <h2 className="trim-cap text-center font-serif text-[36px] font-medium italic leading-[0.95] tracking-[-1.08px]">
             Nastavi da čitaš
           </h2>
-          <div className="mt-[40px] flex gap-[24px]">
+          <div className="mt-[40px] flex gap-[24px] max-lg:flex-col max-lg:gap-[32px]">
             {related.map((p) => (
               <BlogCard key={p.slug} post={p} />
             ))}
