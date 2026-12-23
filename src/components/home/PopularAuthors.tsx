@@ -48,11 +48,24 @@ export function PopularAuthors({ authors }: { authors: string[] }) {
 
   return (
     <section className="bg-[#f5f6f8]">
-      <div className="mx-auto flex h-[383px] w-[856px] flex-col items-center pt-[59px]">
-        <h2 className="trim-cap font-serif text-[36px] font-medium italic leading-[0.95] tracking-[-1.08px] text-black">
+      <div className="mx-auto flex h-[383px] w-[856px] flex-col items-center pt-[59px] max-lg:h-auto max-lg:w-auto max-lg:px-[16px] max-lg:pb-[40px] max-lg:pt-[40px]">
+        <h2 className="trim-cap text-center font-serif text-[36px] font-medium italic leading-[0.95] tracking-[-1.08px] text-black max-lg:text-[26px]">
           Najpopularniji autori
         </h2>
-        <div className="relative mt-[47px] w-[856px]">
+        {/* Telefon: svi autori kao dugmići u više redova (bez listanja). */}
+        <ul className="mt-[24px] flex flex-wrap justify-center gap-[8px] lg:hidden">
+          {authors.slice(0, 12).map((a) => (
+            <li key={a}>
+              <Link
+                href={`/knjige?autor=${encodeURIComponent(a)}`}
+                className="flex h-[40px] items-center rounded-[8px] bg-white px-[14px] text-[13px] font-medium tracking-[-0.36px] text-black"
+              >
+                {a}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="relative mt-[47px] w-[856px] max-lg:hidden">
           <div
             ref={track}
             tabIndex={0}
@@ -125,7 +138,7 @@ export function PopularAuthors({ authors }: { authors: string[] }) {
             </button>
           )}
         </div>
-        <div className="mt-[26px] flex items-center gap-[9px]">
+        <div className="mt-[26px] flex items-center gap-[9px] max-lg:hidden">
           {Array.from({ length: pages }, (_, i) => (
             <button
               key={i}

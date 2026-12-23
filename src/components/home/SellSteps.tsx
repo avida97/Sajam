@@ -86,13 +86,13 @@ export function SellSteps() {
   const [active, setActive] = useState(0);
 
   return (
-    <section className="mx-auto h-[792px] max-w-site pt-[50px]">
-      <div className="mx-auto flex w-[416px] flex-col items-center text-center">
-        <h2 className="trim-cap text-[48px] font-semibold leading-[1.1] tracking-[-2.4px] text-black">
-          Kako se <span className="font-serif text-[56px] font-semibold italic tracking-[-2.24px]">prodaje</span> na
+    <section className="mx-auto h-[792px] max-w-site pt-[50px] max-lg:h-auto max-lg:pb-[24px] max-lg:pt-[48px]">
+      <div className="mx-auto flex w-[416px] max-w-full flex-col items-center px-[16px] text-center">
+        <h2 className="trim-cap text-[48px] font-semibold leading-[1.1] tracking-[-2.4px] text-black max-lg:text-[34px] max-lg:tracking-[-1.5px]">
+          Kako se <span className="font-serif text-[56px] font-semibold italic tracking-[-2.24px] max-lg:text-[40px] max-lg:tracking-[-1.5px]">prodaje</span> na
           Sajmu
         </h2>
-        <p className="trim-cap mt-[42px] text-[16px] font-medium leading-[0.95] tracking-[-0.64px] text-[#7c7c7c]">
+        <p className="trim-cap mt-[42px] text-[16px] max-lg:mt-[24px] font-medium leading-[0.95] tracking-[-0.64px] text-[#7c7c7c]">
           Tri koraka do prve prodaje.
         </p>
         <MainButton href="/prodaj" size="md" className="mt-[32px]">
@@ -100,7 +100,24 @@ export function SellSteps() {
         </MainButton>
       </div>
 
-      <div className="relative mt-[32px] h-[496px] w-[1440px]" onMouseLeave={() => setActive(0)}>
+      {/* Telefon: koraci jedan ispod drugog, iste kartice i slike, bez pomeranja. */}
+      <ol className="mt-[32px] flex flex-col gap-[12px] px-[16px] lg:hidden">
+        {STEPS.map((s) => (
+          <li key={s.n} className="relative overflow-hidden rounded-[15px] bg-[#f5f6f8] py-[22px] pl-[22px] pr-[120px] text-black">
+            <p className="text-[11px] leading-[1.4]">{s.n}</p>
+            <h3 className="mt-[6px] font-serif text-[17px] font-bold italic leading-[1.4]">{s.title}</h3>
+            <p className="mt-[6px] text-[15px] leading-[1.4]">{s.body}</p>
+            <Image
+              src={s.img.src}
+              alt=""
+              width={Math.round(s.img.w)}
+              height={Math.round(s.img.h)}
+              className="pointer-events-none absolute right-[-18px] top-1/2 h-auto w-[130px] -translate-y-1/2"
+            />
+          </li>
+        ))}
+      </ol>
+      <div className="relative mt-[32px] h-[496px] w-[1440px] max-lg:hidden" onMouseLeave={() => setActive(0)}>
         {STEPS.map((s, i) => {
           const c0 = s.card[0];
           const c = s.card[active];

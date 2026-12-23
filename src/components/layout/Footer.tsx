@@ -52,25 +52,25 @@ const SOCIALS = [
 
 export function Footer() {
   return (
-    <footer className="px-[14px] pb-[14px]">
-      <div className="mx-auto max-w-[1412px] overflow-hidden rounded-[25px] bg-ink pb-[48px] pt-[70px] text-white">
-        <div className="mx-auto flex w-[317px] flex-col items-center text-center">
+    <footer className="px-[14px] pb-[14px] max-lg:px-[8px] max-lg:pb-[8px]">
+      <div className="mx-auto max-w-[1412px] overflow-hidden rounded-[25px] bg-ink pb-[48px] pt-[70px] text-white max-lg:rounded-[18px] max-lg:pb-[32px] max-lg:pt-[48px]">
+        <div className="mx-auto flex w-[317px] max-w-full flex-col items-center text-center">
           <p className="text-[12px] font-medium leading-[0.95] tracking-[-0.48px] text-muted">
             Knjige, ploče, igre i stripovi iz ruke u ruku
           </p>
           <p className="mt-[17px] whitespace-nowrap font-semibold leading-[1.1] tracking-[-2.4px]">
-            <span className="text-[48px]">Doživi </span>
-            <span className="font-serif text-[56px] italic">Sajam</span>
-            <span className="text-[48px]"> online</span>
+            <span className="text-[48px] max-lg:text-[38px]">Doživi </span>
+            <span className="font-serif text-[56px] italic max-lg:text-[44px]">Sajam</span>
+            <span className="text-[48px] max-lg:text-[38px]"> online</span>
           </p>
           <MainButton href="/prodaj" variant="light" size="md" className="mt-[10px]">
             Započni prodaju
           </MainButton>
         </div>
 
-        <div className="mt-[78px] flex justify-center gap-[115px] leading-[0.95]">
+        <div className="mt-[78px] flex justify-center gap-[115px] leading-[0.95] max-lg:mt-[48px] max-lg:grid max-lg:grid-cols-2 max-lg:gap-x-[24px] max-lg:gap-y-[36px] max-lg:px-[24px]">
           {COLUMNS.map((col) => (
-            <div key={col.title} className={`flex flex-col gap-[17px] ${col.width ?? "w-[131px]"}`}>
+            <div key={col.title} className={`flex flex-col gap-[17px] max-lg:w-auto ${col.width ?? "w-[131px]"}`}>
               <p className="text-[14px] font-semibold tracking-[-0.14px]">{col.title}</p>
               {col.links.map((l) => (
                 <Link
@@ -85,7 +85,7 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mx-auto mt-[56px] w-[970px]">
+        <div className="mx-auto mt-[56px] w-[970px] max-lg:mt-[40px] max-lg:w-auto max-lg:px-[24px]">
           <div className="flex items-center pb-[25px]">
             <p className="mr-[24px] text-[12px] leading-[0.95] tracking-[-0.12px]">Prati nas</p>
             <div className="flex items-center gap-[24px]">

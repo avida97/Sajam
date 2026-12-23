@@ -25,9 +25,9 @@ const EXAMPLES = ["Na Drini ćuprija", "Pink Floyd – The Wall", "Catan", "One 
 
 export function Hero() {
   return (
-    <section className="mx-auto max-w-site px-[72px] pt-[20px]">
+    <section className="mx-auto max-w-site px-[72px] pt-[20px] max-lg:px-[12px] max-lg:pt-[12px]">
       <div
-        className="relative flex h-[640px] flex-col items-center justify-center overflow-hidden rounded-[15px]"
+        className="relative flex h-[640px] flex-col items-center justify-center overflow-hidden rounded-[15px] max-lg:h-auto max-lg:px-[16px] max-lg:py-[56px]"
         style={{ backgroundImage: GRADIENT }}
       >
         <div className="hero-blob absolute left-[8%] top-[10%] size-[380px] rounded-full bg-white/40 blur-[60px]" />
@@ -48,19 +48,19 @@ export function Hero() {
           <rect width="100%" height="100%" filter="url(#hero-sum)" />
         </svg>
 
-        <div className="relative z-10 flex flex-col items-center">
-          <h1 className="text-center text-[69px] font-semibold leading-[0.95] tracking-[-3.45px] text-black">
-            Napravi <span className="font-serif text-[79px] italic tracking-[-3.16px]">mesta</span>
+        <div className="relative z-10 flex w-full flex-col items-center">
+          <h1 className="text-center text-[69px] font-semibold leading-[0.95] tracking-[-3.45px] text-black max-lg:text-[44px] max-lg:tracking-[-2px]">
+            Napravi <span className="font-serif text-[79px] italic tracking-[-3.16px] max-lg:text-[50px] max-lg:tracking-[-2px]">mesta</span>
             <br />
             za još knjiga
           </h1>
-          <p className="mt-[28px] text-[17px] font-medium tracking-[-0.68px] text-black/70">
+          <p className="mt-[28px] text-[17px] font-medium tracking-[-0.68px] text-black/70 max-lg:mt-[20px] max-lg:text-center max-lg:text-[15px]">
             Poveži se s čitaocima i daj starim knjigama novi život.
           </p>
-          <div className="mt-[30px]">
+          <div className="mt-[30px] max-lg:w-full">
             <HeroSearch />
           </div>
-          <div className="mt-[16px] flex gap-[8px]">
+          <div className="mt-[16px] flex gap-[8px] max-lg:flex-wrap max-lg:justify-center">
             {CATEGORIES.map((c) => (
               <Link
                 key={c.href}
@@ -71,7 +71,7 @@ export function Hero() {
               </Link>
             ))}
           </div>
-          <div className="mt-[30px] flex items-center gap-[16px]">
+          <div className="mt-[30px] flex items-center gap-[16px] max-lg:flex-col">
             <MainButton href="/knjige" size="md">
               Započni kupovinu
             </MainButton>
@@ -117,7 +117,7 @@ function HeroSearch() {
     <form
       action="/pretraga"
       role="search"
-      className="flex h-[46px] w-[480px] items-center gap-[10px] rounded-full bg-white px-[8px] text-[14px] shadow-[0_10px_40px_rgba(60,60,140,0.18)]"
+      className="flex h-[46px] w-[480px] max-w-full items-center max-lg:w-full gap-[10px] rounded-full bg-white px-[8px] text-[14px] shadow-[0_10px_40px_rgba(60,60,140,0.18)]"
     >
       <button
         type="submit"

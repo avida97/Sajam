@@ -49,7 +49,8 @@ export function NavBarClient({ user: initial }: { user: NavUser }) {
   return (
     <header ref={ref} className="sticky top-0 z-40" onMouseLeave={() => setOpen(null)}>
       {/* 1. red: pretraga, jezik, logo, ikonice, dugme */}
-      <div className="h-[59px] border-b-[0.7px] border-line bg-white" onMouseEnter={() => open && closeSoon()}>
+      <MobileBar user={user} authHref={authHref} />
+      <div className="h-[59px] border-b-[0.7px] border-line bg-white max-lg:hidden" onMouseEnter={() => open && closeSoon()}>
         <div className="relative mx-auto flex h-full max-w-site items-center px-[72px]">
           <form action="/pretraga" className="relative h-[39px] w-[357px]" role="search">
             {/* Lupa je dugme za pretragu (uz Enter), odluka V 11. 11. 2026. */}
@@ -115,7 +116,7 @@ export function NavBarClient({ user: initial }: { user: NavUser }) {
       </div>
 
       {/* 2. red: meni kategorija */}
-      <nav aria-label="Kategorije" className="h-[67px] border-b-[0.7px] border-line bg-white">
+      <nav aria-label="Kategorije" className="h-[67px] border-b-[0.7px] border-line bg-white max-lg:hidden">
         <ul className="flex h-full items-center justify-center">
           {MENU_PANELS.map((p) => {
             const active = open === p.key;
@@ -147,7 +148,7 @@ export function NavBarClient({ user: initial }: { user: NavUser }) {
       </nav>
 
       {panel && (
-        <>
+        <div className="max-lg:hidden">
           <div
             className="fixed inset-x-0 bottom-0 top-[126px] bg-black/50"
             onMouseEnter={closeSoon}
@@ -157,9 +158,206 @@ export function NavBarClient({ user: initial }: { user: NavUser }) {
           <div onMouseEnter={cancelClose}>
             <MegaMenu panel={panel} onNavigate={() => setOpen(null)} />
           </div>
-        </>
+        </div>
       )}
     </header>
+  );
+}
+
+// Telefon (ispod 1024 px): jedan red sa menijem, logom i ikonicama. Mobilnog dizajna nema u
+// Figmi (odluka V 23. 12. 2026): složeno od istih elemenata, Anka pregleda.
+function MobileBar({ user, authHref }: { user: NavUser; authHref: (v: "prijava" | "registracija") => string }) {
+  const [menu, setMenu] = useState(false);
+  const pathname = usePathname();
+  // Meni se zatvara kad se otvori druga stranica.
+  const [seenPath, setSeenPath] = useState(pathname);
+  if (seenPath !== pathname) {
+    setSeenPath(pathname);
+    setMenu(false);
+  }
+  useEffect(() => {
+    if (!menu) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [menu]);
+
+  return (
+    <>
+      <div className="relative flex h-[56px] items-center border-b-[0.7px] border-line bg-white px-[16px] lg:hidden">
+        <button
+          type="button"
+          aria-label="Meni"
+          aria-expanded={menu}
+          onClick={() => setMenu(true)}
+          className="-ml-[8px] flex size-[40px] items-center justify-center"
+        >
+          <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden>
+            <path d="M1 1h20M1 8h20M1 15h20" stroke="#000" strokeWidth="1.6" strokeLinecap="round" />
+          </svg>
+        </button>
+        <Link href="/" className="absolute left-1/2 -translate-x-1/2 font-logo text-[22px] font-bold leading-none text-black">
+          SAJAM
+        </Link>
+        <div className="ml-auto flex items-center gap-[18px]">
+          <Link href="/pretraga" aria-label="Pretraga" className="block">
+            <Image src="/icons/search.svg" alt="" width={18} height={17} />
+          </Link>
+          {user ? (
+            <>
+              <Link href="/obavestenja" aria-label="Obaveštenja" className="relative block h-[26px] w-[21px]">
+                <Image src="/icons/bell.svg" alt="" width={19} height={22} className="absolute left-0 top-[1px]" />
+                {user.unreadNotifications > 0 && (
+                  <span className="absolute left-[9px] top-[13px] flex size-[14px] items-center justify-center rounded-full bg-alert text-[8px] font-medium leading-none text-white">
+                    {user.unreadNotifications > 9 ? "9+" : user.unreadNotifications}
+                  </span>
+                )}
+              </Link>
+              <Link href="/poruke" aria-label="Poruke" className="relative block size-[28px] rounded-full bg-field">
+                {user.avatarUrl && (
+                  <Image src={user.avatarUrl} alt="" width={28} height={28} className="size-full rounded-full object-cover" />
+                )}
+                {user.unreadMessages > 0 && (
+                  <span className="absolute -right-[5px] -top-[4px] flex size-[15px] items-center justify-center rounded-full border-[1.5px] border-white bg-alert text-[8px] font-medium leading-none text-white">
+                    {user.unreadMessages > 9 ? "9+" : user.unreadMessages}
+                  </span>
+                )}
+              </Link>
+            </>
+          ) : (
+            <Link href={authHref("prijava")} replace scroll={false} className="text-[14px] font-medium text-black">
+              Prijavi se
+            </Link>
+          )}
+        </div>
+      </div>
+      {menu && <MobileMenu user={user} authHref={authHref} onClose={() => setMenu(false)} />}
+    </>
+  );
+}
+
+function MobileMenu({
+  user,
+  authHref,
+  onClose,
+}: {
+  user: NavUser;
+  authHref: (v: "prijava" | "registracija") => string;
+  onClose: () => void;
+}) {
+  const router = useRouter();
+  const [section, setSection] = useState<string | null>(null);
+  const account: Array<{ href: string; label: string; count?: number }> = user
+    ? [
+        { href: user.username ? `/prodavac/${user.username}` : "/moj-profil", label: "Moj profil" },
+        { href: "/poruke", label: "Poruke", count: user.unreadMessages },
+        { href: "/moji-oglasi", label: "Moji oglasi" },
+        { href: "/omiljeno", label: "Omiljeno" },
+        { href: "/obavestenja", label: "Obaveštenja", count: user.unreadNotifications },
+        { href: "/sacuvane-pretrage", label: "Sačuvane pretrage" },
+        { href: "/moj-profil/izmeni", label: "Podešavanja profila" },
+        ...(user.isAdmin ? [{ href: "/admin", label: "Admin" }] : []),
+      ]
+    : [];
+  const row = "flex min-h-[52px] items-center justify-between border-b-[0.7px] border-line text-[16px] font-medium text-black";
+
+  return (
+    <div role="dialog" aria-modal="true" aria-label="Meni" className="fixed inset-0 z-50 flex flex-col bg-white lg:hidden">
+      <div className="flex h-[56px] shrink-0 items-center justify-between border-b-[0.7px] border-line px-[16px]">
+        <span className="font-logo text-[22px] font-bold leading-none">SAJAM</span>
+        <button type="button" aria-label="Zatvori meni" onClick={onClose} className="-mr-[8px] flex size-[40px] items-center justify-center">
+          <Image src="/icons/close.svg" alt="" width={16} height={16} />
+        </button>
+      </div>
+
+      <div className="flex-1 overflow-y-auto px-[16px] pb-[32px]">
+        <form action="/pretraga" role="search" className="relative mt-[16px] h-[44px]" onSubmit={onClose}>
+          <button type="submit" aria-label="Pretraži" className="absolute left-[6px] top-[6px] flex size-[32px] items-center justify-center">
+            <Image src="/icons/search.svg" alt="" width={18} height={17} />
+          </button>
+          <input
+            name="q"
+            type="search"
+            placeholder="Pretraži po naslovu, autoru…"
+            aria-label="Pretraga"
+            className="h-full w-full rounded-[97px] bg-field pl-[44px] pr-4 text-[16px] font-medium text-black placeholder:text-black focus:outline-none"
+          />
+        </form>
+
+        <MainButton href="/prodaj" onClick={onClose} size="md" className="mt-[16px] w-full">
+          Započni prodaju
+        </MainButton>
+
+        <ul className="mt-[16px]">
+          {MENU_PANELS.map((p) => {
+            const isOpen = section === p.key;
+            return (
+              <li key={p.key}>
+                <button type="button" aria-expanded={isOpen} onClick={() => setSection(isOpen ? null : p.key)} className={`${row} w-full`}>
+                  {p.label}
+                  <Image src="/icons/chevron-down.svg" alt="" width={11} height={6} className={isOpen ? "rotate-180" : ""} />
+                </button>
+                {isOpen && (
+                  <ul className="border-b-[0.7px] border-line pb-[8px]">
+                    <li>
+                      <Link href={p.href} onClick={onClose} className="block py-[10px] pl-[12px] text-[15px] font-semibold text-black">
+                        Pogledaj sve
+                      </Link>
+                    </li>
+                    {p.items.map((i) => (
+                      <li key={i.href}>
+                        <Link href={i.href} onClick={onClose} className="block py-[10px] pl-[12px] text-[15px] text-black">
+                          {i.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+
+        {user ? (
+          <div className="mt-[28px]">
+            <p className="truncate pb-[6px] text-[12px] text-[#777574]">{user.displayName}</p>
+            {account.map((i) => (
+              <Link key={i.href} href={i.href} onClick={onClose} className={row}>
+                {i.label}
+                {!!i.count && (
+                  <span className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-alert px-[5px] text-[10px] font-medium text-white">
+                    {i.count > 9 ? "9+" : i.count}
+                  </span>
+                )}
+              </Link>
+            ))}
+            <button
+              type="button"
+              onClick={async () => {
+                onClose();
+                await signOut();
+                router.push("/");
+                router.refresh();
+              }}
+              className={`${row} w-full`}
+            >
+              Odjavi se
+            </button>
+          </div>
+        ) : (
+          <div className="mt-[28px] flex gap-[12px]">
+            <Link href={authHref("prijava")} replace scroll={false} onClick={onClose} className="flex h-[44px] flex-1 items-center justify-center border border-black text-[14px] font-semibold">
+              Prijavi se
+            </Link>
+            <Link href={authHref("registracija")} replace scroll={false} onClick={onClose} className="flex h-[44px] flex-1 items-center justify-center border border-black text-[14px] font-semibold">
+              Registruj se
+            </Link>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
 
