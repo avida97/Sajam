@@ -21,6 +21,10 @@ import {
 } from "@/lib/shipping";
 import { createClient } from "@/lib/supabase/client";
 
+// Dugme „Napiši sažetak uz pomoć AI“ je sklonjeno dok se AI ne uključi pred lansiranje (V, 23. 12. 2026).
+// Tada se u Vercel doda NEXT_PUBLIC_AI_SAZETAK=1 (uz ANTHROPIC_API_KEY) i dugme se vraća.
+const AI_SUMMARY = process.env.NEXT_PUBLIC_AI_SAZETAK === "1";
+
 // Id-jevi potkategorija („knjige/strane-knjige“) i žanrova („knjiga/roman“) iz baze.
 export type SellRefs = {
   subcategories: Record<string, number>;
@@ -992,7 +996,7 @@ function TypeForm({
                 className="sell-field block h-[124px] w-[636px] resize-none border border-[#dfdfdf] bg-white p-[16px] text-[14px] leading-[1.4] text-black placeholder:text-[#71717a] focus:border-black focus:outline-none"
               />
             </Field>
-            {summary.trim() === "" && (
+            {AI_SUMMARY && summary.trim() === "" && (
               <div className="mt-[12px] flex items-center gap-[12px] text-[13px] leading-[1.4]">
                 <button
                   type="button"
