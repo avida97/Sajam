@@ -80,10 +80,10 @@ export function MyListings({
   };
 
   return (
-    <div className="mx-auto max-w-site px-[182px] pb-[80px] pt-[68px] text-black">
-      <div className="flex items-end justify-between">
+    <div className="mx-auto max-w-site px-[182px] pb-[80px] pt-[68px] text-black max-lg:px-[16px] max-lg:pb-[56px] max-lg:pt-[32px]">
+      <div className="flex items-end justify-between max-lg:flex-col max-lg:items-start max-lg:gap-[20px]">
         <div>
-          <h1 className="font-serif text-[36px] font-medium italic leading-none">
+          <h1 className="font-serif text-[36px] font-medium italic leading-none max-lg:text-[28px]">
             Moji oglasi
           </h1>
           <p className="mt-[14px] text-[14px] text-[#52525b]">
@@ -91,7 +91,7 @@ export function MyListings({
             prodaje kao Prodato.
           </p>
         </div>
-        <div className="flex gap-[10px]">
+        <div className="flex gap-[10px] max-lg:flex-wrap">
           <MainButton href={`/prodavac/${username}`} variant="light">
             Moj profil
           </MainButton>
@@ -110,10 +110,10 @@ export function MyListings({
           Još nemaš nijedan oglas.
         </p>
       ) : (
-        <ul className="mt-[40px] divide-y-[0.5px] divide-[#e1e1e1] border-y-[0.5px] border-[#e1e1e1]">
+        <ul className="mt-[40px] max-lg:mt-[28px] divide-y-[0.5px] divide-[#e1e1e1] border-y-[0.5px] border-[#e1e1e1]">
           {items.map((l) => (
             <li key={l.id} className="py-[16px]">
-             <div className="flex items-center gap-[20px]">
+             <div className="flex items-center gap-[20px] max-lg:flex-wrap max-lg:gap-x-[12px] max-lg:gap-y-[14px]">
               <Link
                 href={listingHref(l)}
                 className="relative block h-[96px] w-[74px] shrink-0 overflow-hidden bg-[#f5f6f8]"
@@ -128,7 +128,7 @@ export function MyListings({
                   />
                 )}
               </Link>
-              <div className="min-w-0 flex-1">
+              <div className="min-w-0 flex-1 max-lg:basis-[calc(100%-86px)]">
                 <Link
                   href={listingHref(l)}
                   className="block truncate text-[15px] font-semibold hover:underline"
@@ -159,12 +159,12 @@ export function MyListings({
                 )}
               </div>
 
-              <div className="relative h-[36px] w-[160px]">
+              <div className="relative h-[36px] w-[160px] max-lg:w-[150px]">
                 <select
                   aria-label={`Status oglasa ${l.title}`}
                   value={picking === l.id ? "prodato" : l.status}
                   onChange={(e) => onStatus(l, e.target.value as MyListing["status"])}
-                  className="sell-field h-[36px] w-[160px] appearance-none border border-black bg-white pl-[11px] pr-[30px] text-[14px] focus:outline-none"
+                  className="sell-field h-[36px] w-[160px] appearance-none max-lg:w-[150px] max-lg:text-[16px] border border-black bg-white pl-[11px] pr-[30px] text-[14px] focus:outline-none"
                 >
                   {STATUSES.map((s) => (
                     <option key={s.value} value={s.value}>
@@ -184,7 +184,7 @@ export function MyListings({
               <MainButton href={`/prodaj?izmeni=${l.id}`} variant="light">
                 Izmeni
               </MainButton>
-              <span className="flex w-[180px] justify-end">
+              <span className="flex w-[180px] justify-end max-lg:w-auto max-lg:flex-1">
                 {confirm === l.id ? (
                   <span className="flex items-center gap-[8px]">
                     <button
@@ -214,7 +214,7 @@ export function MyListings({
               </span>
              </div>
               {picking === l.id && (
-                <fieldset className="ml-[94px] mt-[14px] max-w-[520px] bg-[#f5f6f8] p-[18px]">
+                <fieldset className="ml-[94px] mt-[14px] max-lg:ml-0 max-w-[520px] bg-[#f5f6f8] p-[18px]">
                   <legend className="sr-only">Kome je prodato</legend>
                   <p className="text-[14px] font-semibold">Kome je prodato?</p>
                   <p className="mt-[4px] text-[12px] leading-[1.5] text-[#52525b]">

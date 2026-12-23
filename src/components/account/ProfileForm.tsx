@@ -18,7 +18,7 @@ type Initial = {
 };
 
 const inputCls =
-  "sell-field h-[36px] w-[306px] border border-[#dfdfdf] bg-white px-[16px] text-[14px] leading-[16px] text-black placeholder:text-[#71717a] focus:border-black focus:outline-none";
+  "sell-field h-[36px] w-[306px] max-lg:h-[42px] max-lg:w-full max-lg:text-[16px] border border-[#dfdfdf] bg-white px-[16px] text-[14px] leading-[16px] text-black placeholder:text-[#71717a] focus:border-black focus:outline-none";
 
 // Smanjuje sliku na najviše 512×512 i pravi JPEG (bucket avatars prima do 2 MB).
 async function shrink(file: File): Promise<Blob> {
@@ -96,19 +96,19 @@ export function ProfileForm({ initial, email }: { initial: Initial; email: strin
       noValidate
       onSubmit={onSubmit}
       onChange={(e) => (e.target as HTMLElement).setAttribute("aria-invalid", "false")}
-      className="mx-auto flex w-[636px] flex-col pb-[80px] pt-[80px] text-black"
+      className="mx-auto flex w-[636px] flex-col pb-[80px] pt-[80px] text-black max-lg:w-full max-lg:px-[16px] max-lg:pb-[56px] max-lg:pt-[40px]"
     >
       <h1 className="trim-cap text-center font-serif text-[32px] font-medium italic leading-[0.95] tracking-[-0.32px]">
         Podešavanja profila
       </h1>
       <p className="mt-[24px] text-center text-[14px] leading-[1.5]">Ovo vide kupci na tvom profilu i oglasima.</p>
 
-      <div className="mt-[60px] flex items-center gap-[24px]">
+      <div className="mt-[60px] flex items-center gap-[24px] max-lg:mt-[40px] max-lg:gap-[16px]">
         <button
           type="button"
           onClick={() => fileRef.current?.click()}
           aria-label="Promeni sliku profila"
-          className="relative flex size-[120px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#f5f6f8]"
+          className="relative flex size-[120px] max-lg:size-[88px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#f5f6f8]"
         >
           {avatar.url ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -143,7 +143,7 @@ export function ProfileForm({ initial, email }: { initial: Initial; email: strin
         />
       </div>
 
-      <div className="mt-[48px] grid grid-cols-[306px_306px] gap-x-[24px] gap-y-[24px]">
+      <div className="mt-[48px] grid grid-cols-[306px_306px] gap-x-[24px] gap-y-[24px] max-lg:mt-[36px] max-lg:grid-cols-1">
         <Field label="Ime i prezime">
           <input name="ime" defaultValue={initial.displayName} placeholder="npr. Ana Petrović" maxLength={80} className={inputCls} />
         </Field>
@@ -166,18 +166,18 @@ export function ProfileForm({ initial, email }: { initial: Initial; email: strin
             options={[1, 2, 3, 5, 7, 10].map((n) => [String(n), `${n} ${n === 1 ? "radni dan" : n < 5 ? "radna dana" : "radnih dana"}`])}
           />
         </Field>
-        <div className="col-span-2">
+        <div className="col-span-2 max-lg:col-span-1">
           <Field label="O meni" optional>
             <textarea
               name="bio"
               defaultValue={initial.bio ?? ""}
               maxLength={1000}
               placeholder="Npr. šta voliš da čitaš, kako pakuješ knjige i kada možeš da se nađeš za preuzimanje."
-              className="sell-field block h-[124px] w-[636px] resize-none border border-[#dfdfdf] bg-white p-[16px] text-[14px] leading-[1.4] placeholder:text-[#71717a] focus:border-black focus:outline-none"
+              className="sell-field block h-[124px] w-[636px] max-lg:w-full max-lg:text-[16px] resize-none border border-[#dfdfdf] bg-white p-[16px] text-[14px] leading-[1.4] placeholder:text-[#71717a] focus:border-black focus:outline-none"
             />
           </Field>
         </div>
-        <label className="col-span-2 flex items-start gap-[12px] text-[14px] leading-[1.4]">
+        <label className="col-span-2 max-lg:col-span-1 flex items-start gap-[12px] text-[14px] leading-[1.4]">
           <input
             type="checkbox"
             name="obavestenja"
@@ -190,16 +190,16 @@ export function ProfileForm({ initial, email }: { initial: Initial; email: strin
           </span>
         </label>
         {email && (
-          <p className="col-span-2 text-[12px] text-[#7c7c7c]">Prijavljen nalog: {email}. Imejl se ne prikazuje drugima.</p>
+          <p className="col-span-2 max-lg:col-span-1 break-words text-[12px] text-[#7c7c7c]">Prijavljen nalog: {email}. Imejl se ne prikazuje drugima.</p>
         )}
       </div>
 
-      <div className="mt-[60px] flex items-center justify-end gap-[24px]">
+      <div className="mt-[60px] flex items-center justify-end gap-[24px] max-lg:mt-[40px] max-lg:flex-col-reverse max-lg:items-stretch max-lg:gap-[12px]">
         {notice && <p role="status" className="text-[13px] text-[#52525b]">{notice}</p>}
         <button
           type="submit"
           disabled={saving}
-          className="flex h-[37px] items-center bg-[#09090b] px-[19px] text-[12px] font-bold uppercase text-white disabled:opacity-60"
+          className="flex h-[37px] items-center justify-center max-lg:h-[44px] bg-[#09090b] px-[19px] text-[12px] font-bold uppercase text-white disabled:opacity-60"
         >
           Sačuvaj
         </button>
@@ -232,11 +232,11 @@ function SelectBox({
   options: Array<[string, string]>;
 }) {
   return (
-    <div className="relative h-[36px] w-[306px]">
+    <div className="relative h-[36px] w-[306px] max-lg:h-[42px] max-lg:w-full">
       <select
         name={name}
         defaultValue={defaultValue}
-        className="sell-field h-[36px] w-[306px] appearance-none border border-[#dfdfdf] bg-white pl-[11px] pr-[36px] text-[14px] focus:border-black focus:outline-none"
+        className="sell-field h-[36px] w-[306px] max-lg:h-[42px] max-lg:w-full max-lg:text-[16px] appearance-none border border-[#dfdfdf] bg-white pl-[11px] pr-[36px] text-[14px] focus:border-black focus:outline-none"
       >
         <option value="">{placeholder}</option>
         {options.map(([v, l]) => (
@@ -245,7 +245,7 @@ function SelectBox({
           </option>
         ))}
       </select>
-      <Image src="/icons/chevron-down.svg" alt="" width={9} height={5} className="pointer-events-none absolute left-[279px] top-[16px]" />
+      <Image src="/icons/chevron-down.svg" alt="" width={9} height={5} className="pointer-events-none absolute left-[279px] top-[16px] max-lg:left-auto max-lg:right-[14px] max-lg:top-[19px]" />
     </div>
   );
 }

@@ -36,7 +36,7 @@ export default async function ReviewPage({ params }: Props) {
 
   if (!allowed || existing) {
     return (
-      <div className="mx-auto flex w-[636px] flex-col items-center pb-[120px] pt-[100px] text-center text-black">
+      <div className="mx-auto flex w-[636px] max-w-full flex-col items-center pb-[120px] pt-[100px] max-lg:px-[16px] max-lg:pb-[64px] max-lg:pt-[48px] text-center text-black">
         <h1 className="font-serif text-[36px] font-medium italic leading-none">
           {existing ? "Ocena je već ostavljena" : "Ovaj proizvod ne može da se oceni"}
         </h1>

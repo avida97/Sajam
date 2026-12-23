@@ -42,22 +42,22 @@ export default async function SellerPage({ params, searchParams }: Props) {
 
   return (
     <>
-      <section className="mx-auto max-w-site px-[182px] pb-[60px] pt-[68px] text-black">
-        <div className="flex items-start gap-[36px]">
-          <span className="relative size-[172px] shrink-0 overflow-hidden rounded-full bg-[#f5f6f8]">
+      <section className="mx-auto max-w-site px-[182px] pb-[60px] pt-[68px] text-black max-lg:px-[16px] max-lg:pb-[32px] max-lg:pt-[32px]">
+        <div className="flex items-start gap-[36px] max-lg:flex-col max-lg:gap-[20px]">
+          <span className="relative size-[172px] max-lg:size-[96px] shrink-0 overflow-hidden rounded-full bg-[#f5f6f8]">
             {profile.avatarUrl && <Image src={profile.avatarUrl} alt="" fill sizes="172px" className="object-cover" />}
           </span>
-          <div className="flex-1 pt-[8px]">
-            <div className="flex items-start justify-between">
+          <div className="flex-1 pt-[8px] max-lg:w-full max-lg:pt-0">
+            <div className="flex items-start justify-between max-lg:flex-col max-lg:gap-[16px]">
               <div>
-                <h1 className="flex items-center gap-[10px] text-[28px] leading-[1.2]">
+                <h1 className="flex items-center gap-[10px] text-[28px] max-lg:text-[24px] leading-[1.2]">
                   {profile.displayName}
                   {avg != null && <span className="text-[14px] font-semibold">★ {avg.toFixed(1)}</span>}
                 </h1>
                 <p className="mt-[4px] text-[14px] text-[#666]">@{profile.username}</p>
               </div>
               {own && (
-                <div className="flex gap-[10px]">
+                <div className="flex gap-[10px] max-lg:flex-wrap">
                   <MainButton href="/moj-profil/izmeni">Izmeni profil</MainButton>
                   <MainButton href="/moji-oglasi" variant="light">
                     Moji oglasi
@@ -91,7 +91,7 @@ export default async function SellerPage({ params, searchParams }: Props) {
           </div>
         </div>
 
-        <nav className="mt-[48px] flex gap-[24px] text-[14px] font-medium">
+        <nav className="mt-[48px] max-lg:mt-[32px] flex gap-[24px] text-[14px] font-medium">
           <Link href={base} className={`pb-[8px] ${!showReviews ? "border-b-2 border-black" : "text-[#666]"}`}>
             Na prodaju ({forSale.length})
           </Link>
@@ -102,7 +102,7 @@ export default async function SellerPage({ params, searchParams }: Props) {
       </section>
 
       <section className="bg-[#f5f6f8]">
-        <div className="mx-auto min-h-[420px] max-w-site px-[182px] py-[48px]">
+        <div className="mx-auto min-h-[420px] max-w-site px-[182px] py-[48px] max-lg:px-[16px] max-lg:py-[28px]">
           {showReviews ? (
             reviews.length ? (
               <SellerReviews reviews={reviews} />
@@ -110,7 +110,7 @@ export default async function SellerPage({ params, searchParams }: Props) {
               <Empty title="Još nema ocena" text="Ocene ostavljaju kupci posle kupovine." />
             )
           ) : forSale.length ? (
-            <div className="grid grid-cols-5 gap-x-[24px] gap-y-[40px]">
+            <div className="grid grid-cols-5 gap-x-[24px] gap-y-[40px] max-lg:grid-cols-2 max-lg:gap-x-[12px] max-lg:gap-y-[28px]">
               {forSale.map((l) => (
                 <div key={l.id} className="relative">
                   <ProductCard listing={l} />

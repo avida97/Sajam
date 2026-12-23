@@ -46,9 +46,9 @@ export default async function AdminPage({ searchParams }: Props) {
 
   return (
     <>
-      <section className="mx-auto max-w-site px-[182px] pt-[82px] text-black">
+      <section className="mx-auto max-w-site px-[182px] pt-[82px] text-black max-lg:px-[16px] max-lg:pt-[32px]">
         <h1 className="font-serif text-[32px] font-medium italic leading-none">Admin</h1>
-        <nav className="mt-[36px] flex gap-[28px] border-b-[0.5px] border-[#ccc]">
+        <nav className="mt-[36px] flex gap-[28px] overflow-x-auto max-lg:gap-[20px] border-b-[0.5px] border-[#ccc]">
           {TABS.map((t) => (
             <Link
               key={t.slug}
@@ -68,7 +68,7 @@ export default async function AdminPage({ searchParams }: Props) {
         </nav>
       </section>
       <section className="bg-[#f5f6f8]">
-        <div className="mx-auto min-h-[560px] max-w-site px-[182px] pb-[90px] pt-[30px] text-black">
+        <div className="mx-auto min-h-[560px] max-w-site px-[182px] pb-[90px] pt-[30px] text-black max-lg:px-[16px] max-lg:pb-[56px]">
           {tab === "zahtevi" ? (
             <Requests all={prikaz === "sve"} />
           ) : tab === "korisnici" ? (
@@ -132,7 +132,7 @@ async function Reports({ all }: { all: boolean }) {
             const target = r.listing_id ? person(l?.seller_id ?? null) : person(r.reported_user_id);
             const reporter = person(r.reporter_id);
             return (
-              <li key={r.id} className="flex justify-between gap-[24px] bg-white px-[24px] py-[20px]">
+              <li key={r.id} className="flex justify-between gap-[24px] bg-white px-[24px] py-[20px] max-lg:flex-col max-lg:gap-[14px] max-lg:px-[16px]">
                 <div className="min-w-0 text-[13px] leading-[1.5]">
                   <p className="text-[11px] text-[#737373]">
                     {fmt(r.created_at)} · {r.listing_id ? "Oglas" : "Korisnik"} · {REPORT_STATUS[r.status]}
@@ -214,7 +214,7 @@ async function Requests({ all }: { all: boolean }) {
       {rows.length ? (
         <ul className="mt-[20px] flex flex-col gap-[12px]">
           {rows.map((r) => (
-            <li key={r.id} className="flex justify-between gap-[24px] bg-white px-[24px] py-[20px]">
+            <li key={r.id} className="flex justify-between gap-[24px] bg-white px-[24px] py-[20px] max-lg:flex-col max-lg:gap-[14px] max-lg:px-[16px]">
               <div className="min-w-0 text-[13px] leading-[1.5]">
                 <p className="text-[11px] text-[#737373]">
                   {fmt(r.created_at)} · {REQUEST_STATUS[r.status] ?? r.status}
@@ -279,7 +279,7 @@ async function Users({ q, meId }: { q?: string; meId: string }) {
           name="q"
           defaultValue={q}
           placeholder="Korisničko ime ili ime"
-          className="h-[36px] w-[320px] border border-field bg-white px-[12px] text-[13px] outline-none focus:border-black"
+          className="h-[36px] w-[320px] max-lg:w-full border border-field bg-white px-[12px] text-[13px] outline-none focus:border-black"
         />
         <button type="submit" className="h-[36px] bg-black px-[18px] text-[12px] font-bold text-white hover:bg-[#232222]">
           PRETRAŽI
@@ -291,7 +291,7 @@ async function Users({ q, meId }: { q?: string; meId: string }) {
       {rows.length > 0 && (
         <ul className="mt-[14px] flex flex-col gap-[10px]">
           {rows.map((r) => (
-            <li key={r.id} className="flex items-center justify-between gap-[24px] bg-white px-[24px] py-[16px] text-[13px]">
+            <li key={r.id} className="flex items-center justify-between gap-[24px] bg-white px-[24px] py-[16px] text-[13px] max-lg:flex-col max-lg:items-start max-lg:gap-[12px] max-lg:px-[16px]">
               <div>
                 <Link href={`/prodavac/${r.username}`} className="text-[15px] font-semibold hover:underline">
                   {r.display_name}

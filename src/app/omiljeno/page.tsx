@@ -40,17 +40,17 @@ export default async function FavoritesPage({ searchParams }: Props) {
 
   return (
     <>
-      <section className="mx-auto h-[159px] max-w-site px-[182px] pt-[82px] text-black">
-        <h1 className="font-serif text-[32px] font-medium italic leading-none">Omiljeni proizvodi</h1>
+      <section className="mx-auto h-[159px] max-w-site px-[182px] pt-[82px] text-black max-lg:h-auto max-lg:px-[16px] max-lg:pt-[32px]">
+        <h1 className="font-serif text-[32px] font-medium italic leading-none max-lg:text-[28px]">Omiljeni proizvodi</h1>
       </section>
       <section className="bg-[#f5f6f8]">
-        <div className="mx-auto min-h-[520px] max-w-site px-[182px] pb-[90px] pt-[38px]">
+        <div className="mx-auto min-h-[520px] max-w-site px-[182px] pb-[90px] pt-[38px] max-lg:min-h-[360px] max-lg:px-[16px] max-lg:pb-[56px] max-lg:pt-[24px]">
           <div className="flex h-[33px] items-end justify-between">
             <p className="trim-cap text-[13px] font-medium text-black">Proizvodi: {items.length}</p>
             <FavoritesControls categories={categories} kategorija={kategorija ?? ""} sort={sort ?? "najnovije"} />
           </div>
           {items.length ? (
-            <div className="mt-[16px] grid grid-cols-[repeat(5,196px)] gap-x-[24px] gap-y-[50px]">
+            <div className="mt-[16px] grid grid-cols-[repeat(5,196px)] gap-x-[24px] gap-y-[50px] max-lg:grid-cols-2 max-lg:gap-x-[12px] max-lg:gap-y-[28px]">
               {items.map((l) => (
                 <div key={l.id} className="relative">
                   <ProductCard listing={l} />

@@ -54,7 +54,7 @@ export function AdminAction({ action, label, danger }: { action: Action; label: 
           onChange={(e) => setReason(e.target.value)}
           placeholder="Razlog (nije obavezno)"
           maxLength={300}
-          className="h-[28px] w-[220px] border border-field px-[8px] text-[12px] outline-none focus:border-black"
+          className="h-[28px] w-[220px] max-lg:w-full border border-field px-[8px] text-[12px] outline-none focus:border-black"
         />
         <span className="flex gap-[6px]">
           <button type="button" disabled={busy} onClick={run} className={btn}>

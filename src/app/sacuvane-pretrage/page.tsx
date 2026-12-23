@@ -24,11 +24,11 @@ export default async function SavedSearchesPage() {
 
   return (
     <>
-      <section className="mx-auto h-[159px] max-w-site px-[182px] pt-[82px] text-black">
-        <h1 className="font-serif text-[32px] font-medium italic leading-none">Sačuvane pretrage</h1>
+      <section className="mx-auto h-[159px] max-w-site px-[182px] pt-[82px] text-black max-lg:h-auto max-lg:px-[16px] max-lg:pt-[32px]">
+        <h1 className="font-serif text-[32px] font-medium italic leading-none max-lg:text-[28px]">Sačuvane pretrage</h1>
       </section>
       <section className="bg-[#f5f6f8]">
-        <div className="mx-auto min-h-[520px] max-w-site px-[182px] pb-[90px] pt-[38px]">
+        <div className="mx-auto min-h-[520px] max-w-site px-[182px] pb-[90px] pt-[38px] max-lg:min-h-[360px] max-lg:px-[16px] max-lg:pb-[56px] max-lg:pt-[24px]">
           <p className="trim-cap text-[13px] font-medium text-black">Pretrage: {rows.length}</p>
           <p className="mt-[14px] text-[13px] text-[#666]">
             Kad se pojavi novi oglas koji odgovara sačuvanoj pretrazi, dobićeš obaveštenje.
@@ -36,7 +36,7 @@ export default async function SavedSearchesPage() {
           {rows.length ? (
             <ul className="mt-[24px] flex flex-col gap-[12px]">
               {rows.map((r) => (
-                <li key={r.id} className="flex items-center justify-between gap-[24px] bg-white px-[24px] py-[20px] text-black">
+                <li key={r.id} className="flex items-center justify-between gap-[24px] bg-white px-[24px] py-[20px] text-black max-lg:flex-col max-lg:items-start max-lg:gap-[14px] max-lg:px-[16px]">
                   <div className="min-w-0">
                     <Link href={savedSearchHref((r.filters ?? {}) as SavedFilters)} className="text-[15px] font-semibold hover:underline">
                       {r.name}

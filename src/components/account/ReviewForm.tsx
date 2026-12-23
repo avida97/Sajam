@@ -63,8 +63,8 @@ export function ReviewForm({
   };
 
   return (
-    <form noValidate onSubmit={submit} className="mx-auto flex w-[636px] flex-col pb-[100px] pt-[80px] text-black">
-      <h1 className="text-center font-serif text-[36px] font-medium italic leading-none">Oceni prodavca</h1>
+    <form noValidate onSubmit={submit} className="mx-auto flex w-[636px] flex-col pb-[100px] pt-[80px] text-black max-lg:w-full max-lg:px-[16px] max-lg:pb-[56px] max-lg:pt-[40px]">
+      <h1 className="text-center font-serif text-[36px] max-lg:text-[28px] font-medium italic leading-none">Oceni prodavca</h1>
       <p className="mt-[14px] text-center text-[14px] text-[#52525b]">
         Tvoja ocena pomaže drugim kupcima da izaberu prodavca.
       </p>
@@ -115,7 +115,7 @@ export function ReviewForm({
 
       <fieldset className="mt-[28px]">
         <legend className="text-[14px] font-semibold">Šta ti se svidelo?</legend>
-        <div className="mt-[12px] flex gap-[9px]">
+        <div className="mt-[12px] flex flex-wrap gap-[9px]">
           {REVIEW_TAGS.map((t) => {
             const on = tags.includes(t.value);
             return (
@@ -143,7 +143,7 @@ export function ReviewForm({
           maxLength={2000}
           rows={5}
           placeholder="Kako je prošao dogovor, slanje i da li je proizvod bio kao u opisu?"
-          className={`sell-field mt-[12px] resize-none border px-[12px] py-[10px] text-[14px] leading-[1.5] focus:outline-none ${
+          className={`sell-field mt-[12px] resize-none border px-[12px] py-[10px] text-[14px] max-lg:text-[16px] leading-[1.5] focus:outline-none ${
             comment ? "border-black" : "border-[#e1e1e1]"
           }`}
         />
