@@ -1,4 +1,5 @@
 import { CategoryBlog, SellCta } from "@/components/catalog/CategoryExtras";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CategoryHero } from "@/components/catalog/CategoryHero";
@@ -114,9 +115,10 @@ export async function CategoryPage({
         placeholder={isBookLike ? "Pretraži knjigu, autora…" : "Pretraži proizvod…"}
       />
 
-      <section className="mx-auto max-w-site pb-[80px] pt-[50px]">
-        <div className="pl-[292px]">
+      <section className="mx-auto max-w-site pb-[80px] pt-[50px] max-lg:pb-[48px] max-lg:pt-[24px]">
+        <div className="pl-[292px] max-lg:overflow-x-auto max-lg:px-[16px] max-lg:[scrollbar-width:none]">
           <SubcategoryTabs
+            className="w-[856px] max-lg:w-max max-lg:gap-[4px]"
             items={[
               { href: `/${category.slug}`, name: ALL_LABEL[category.slug] ?? "Sve", active: !sub },
               ...category.subcategories.map((s) => ({
@@ -128,18 +130,28 @@ export async function CategoryPage({
           />
         </div>
 
-        <div className="mt-[50px] flex h-[41px] items-center justify-between pl-[291px] pr-[72px]">
+        <div className="mt-[50px] flex h-[41px] items-center justify-between pl-[291px] pr-[72px] max-lg:mt-[20px] max-lg:h-auto max-lg:flex-wrap max-lg:gap-[12px] max-lg:px-[16px]">
           <SaveSearchButton {...saveProps} />
           <SortPill current={filters.sort ?? "najnovije"} />
         </div>
 
-        <div className="flex gap-[24px] pl-[72px] pr-[72px]">
-          <aside className="-mt-[24px] w-[196px] shrink-0">
+        <div className="flex gap-[24px] pl-[72px] pr-[72px] max-lg:flex-col max-lg:gap-0 max-lg:px-[16px]">
+          {/* Telefon: filteri su sklopljeni iza dugmeta „Filteri“. */}
+          <details className="group mt-[16px] border-y-[0.7px] border-line lg:hidden">
+            <summary className="flex h-[48px] cursor-pointer list-none items-center justify-between text-[14px] font-semibold [&::-webkit-details-marker]:hidden">
+              Filteri
+              <Image src="/icons/chevron-down.svg" alt="" width={11} height={6} className="group-open:rotate-180" />
+            </summary>
+            <div className="pb-[24px] pt-[8px]">
+              <FilterSidebar groups={groups} />
+            </div>
+          </details>
+          <aside className="-mt-[24px] w-[196px] shrink-0 max-lg:hidden">
             <FilterSidebar groups={groups} />
           </aside>
-          <div className="mt-[16px] min-w-0 flex-1">
+          <div className="mt-[16px] min-w-0 flex-1 max-lg:mt-[24px]">
             {items.length ? (
-              <div className="grid grid-cols-[repeat(5,196px)] gap-x-[24px] gap-y-[50px]">
+              <div className="grid grid-cols-[repeat(5,196px)] gap-x-[24px] gap-y-[50px] max-lg:grid-cols-2 max-lg:gap-x-[12px] max-lg:gap-y-[32px]">
                 {items.map((l) => (
                   <ProductCard key={l.id} listing={l} />
                 ))}
@@ -156,7 +168,7 @@ export async function CategoryPage({
                 </Link>
               </div>
             )}
-            <div className="mt-[80px] flex justify-center">
+            <div className="mt-[80px] flex justify-center max-lg:mt-[48px]">
               <Pagination page={page} pageCount={pageCount} href={pageHref} />
             </div>
           </div>

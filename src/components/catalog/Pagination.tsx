@@ -16,9 +16,9 @@ export function Pagination({ page, pageCount, href }: { page: number; pageCount:
     );
 
   return (
-    <nav aria-label="Strane" className="flex items-start gap-[6px]">
-      <Ctl to={1} label="Prva strana"><Image src="/icons/pg-first.svg" alt="" width={16} height={16} />Prva</Ctl>
-      <Ctl to={page - 1} label="Prethodna strana"><Image src="/icons/pg-back.svg" alt="" width={16} height={16} />Prethodna</Ctl>
+    <nav aria-label="Strane" className="flex items-start gap-[6px] max-lg:gap-[4px]">
+      <Ctl to={1} label="Prva strana"><Image src="/icons/pg-first.svg" alt="" width={16} height={16} /><span className="max-lg:hidden">Prva</span></Ctl>
+      <Ctl to={page - 1} label="Prethodna strana"><Image src="/icons/pg-back.svg" alt="" width={16} height={16} /><span className="max-lg:hidden">Prethodna</span></Ctl>
       {pages.map((p, i) =>
         p === "…" ? (
           <span key={`d${i}`} className={`${box} w-[31px] px-0`}>
@@ -32,8 +32,8 @@ export function Pagination({ page, pageCount, href }: { page: number; pageCount:
           <Link key={p} href={href(p)} className={box}>{p}</Link>
         ),
       )}
-      <Ctl to={page + 1} label="Sledeća strana">Sledeća<Image src="/icons/pg-next.svg" alt="" width={16} height={16} /></Ctl>
-      <Ctl to={pageCount} label="Poslednja strana">Poslednja<Image src="/icons/pg-last.svg" alt="" width={16} height={16} /></Ctl>
+      <Ctl to={page + 1} label="Sledeća strana"><span className="max-lg:hidden">Sledeća</span><Image src="/icons/pg-next.svg" alt="" width={16} height={16} /></Ctl>
+      <Ctl to={pageCount} label="Poslednja strana"><span className="max-lg:hidden">Poslednja</span><Image src="/icons/pg-last.svg" alt="" width={16} height={16} /></Ctl>
     </nav>
   );
 }

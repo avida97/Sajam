@@ -24,20 +24,20 @@ export function CategoryHero({
 }) {
   const copy = COPY[category] ?? COPY.knjige;
   return (
-    <section className="mx-auto h-[439px] max-w-site px-[72px] pt-[65px]">
+    <section className="mx-auto h-[439px] max-w-site px-[72px] pt-[65px] max-lg:h-auto max-lg:px-[12px] max-lg:pt-[12px]">
       <HeroBackdrop>
-        <div className="relative mx-auto flex w-[416px] flex-col items-center pt-[50px] text-center text-black">
-          <h1 className="trim-cap text-[48px] font-semibold leading-[1.1] tracking-[-2.4px]">
+        <div className="relative mx-auto flex w-[416px] max-w-full flex-col items-center pt-[50px] text-center text-black max-lg:px-[16px] max-lg:pt-[40px]">
+          <h1 className="trim-cap text-[48px] font-semibold leading-[1.1] tracking-[-2.4px] max-lg:text-[34px] max-lg:tracking-[-1.5px]">
             Napravi{" "}
-            <span className="font-serif text-[56px] font-semibold italic tracking-[-2.24px]">mesta</span> za još{" "}
+            <span className="font-serif text-[56px] font-semibold italic tracking-[-2.24px] max-lg:text-[40px] max-lg:tracking-[-1.5px]">mesta</span> za još{" "}
             {copy.word}
           </h1>
-          <p className="trim-cap mt-[42px] text-[16px] font-light leading-[0.95] tracking-[-0.64px]">
+          <p className="trim-cap mt-[42px] text-[16px] font-light leading-[0.95] tracking-[-0.64px] max-lg:mt-[24px] max-lg:leading-[1.3]">
             {copy.sub}
           </p>
         </div>
 
-        <form action={action} role="search" className="absolute left-1/2 top-[235px] h-[39px] w-[416px] -translate-x-1/2">
+        <form action={action} role="search" className="absolute left-1/2 top-[235px] h-[39px] w-[416px] -translate-x-1/2 max-lg:relative max-lg:left-auto max-lg:top-auto max-lg:mx-[16px] max-lg:mb-[32px] max-lg:mt-[24px] max-lg:h-[44px] max-lg:w-auto max-lg:translate-x-0">
           {/* Lupa je dugme za pretragu, kao u gornjem meniju (odluka V 11. 11. 2026). */}
           <button
             type="submit"
@@ -52,7 +52,7 @@ export function CategoryHero({
             defaultValue={query}
             placeholder={placeholder}
             aria-label="Pretraga"
-            className="h-full w-full rounded-[97px] bg-field pl-[42px] pr-4 text-[12px] font-medium text-black placeholder:text-black focus:outline-none"
+            className="h-full w-full rounded-[97px] bg-field pl-[42px] pr-4 text-[12px] max-lg:text-[16px] font-medium text-black placeholder:text-black focus:outline-none"
           />
         </form>
       </HeroBackdrop>
@@ -64,7 +64,7 @@ export function CategoryHero({
 export function HeroBackdrop({ children }: { children: React.ReactNode }) {
   return (
       <div
-        className="relative h-[324px] overflow-hidden rounded-[15px]"
+        className="relative h-[324px] overflow-hidden rounded-[15px] max-lg:h-auto"
         style={{
           backgroundImage:
             "linear-gradient(90deg, rgb(136,166,222) 0%, rgb(144,165,213) 17.535%, rgb(163,180,220) 36.239%, rgb(164,175,216) 56.538%, rgb(185,188,226) 75%, rgb(197,192,231) 87.5%, rgb(205,188,236) 100%)",

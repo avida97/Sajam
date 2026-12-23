@@ -25,7 +25,7 @@ export function FilterSidebar({ groups }: { groups: FilterGroup[] }) {
   };
 
   return (
-    <div className="flex w-[196px] flex-col gap-[30px]">
+    <div className="flex w-[196px] flex-col gap-[30px] max-lg:w-full max-lg:gap-[24px]">
       {groups.map((g) => (
         <Group key={g.param} title={g.title}>
           {g.kind === "select" ? (
@@ -34,7 +34,7 @@ export function FilterSidebar({ groups }: { groups: FilterGroup[] }) {
                 aria-label={g.title}
                 value={params.get(g.param) ?? ""}
                 onChange={(e) => push(g.param, e.target.value || null)}
-                className="h-[33px] w-[196px] appearance-none rounded-[5px] border-[0.5px] border-[#8d8c8c] bg-white pl-[13px] pr-[30px] text-[12px] font-medium text-black focus:outline-none"
+                className="h-[33px] w-[196px] appearance-none max-lg:h-[40px] max-lg:w-full max-lg:text-[16px] rounded-[5px] border-[0.5px] border-[#8d8c8c] bg-white pl-[13px] pr-[30px] text-[12px] font-medium text-black focus:outline-none"
               >
                 <option value="">{g.placeholder}</option>
                 {g.options.map((o) => (

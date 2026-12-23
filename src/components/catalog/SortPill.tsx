@@ -35,11 +35,11 @@ export function SortPill({ current }: { current: SortKey }) {
   return (
     <div
       className={`flex h-[40px] items-center justify-end overflow-hidden rounded-[140px] bg-field text-[13px] font-medium text-black transition-[width] ${
-        open ? "w-[381px] pl-[20px]" : "w-[105px]"
+        open ? "w-[381px] pl-[20px] max-lg:w-full" : "w-[105px]"
       }`}
     >
       {open && (
-        <div className="mr-auto flex items-center gap-[28px]">
+        <div className="mr-auto flex items-center gap-[28px] max-lg:gap-[14px]">
           {options.map((o) => (
             <button key={o.label} type="button" onClick={o.pick} aria-pressed={o.on} className="flex items-center gap-[7px] whitespace-nowrap">
               <span className="flex size-[12px] items-center justify-center rounded-full bg-white">
@@ -54,7 +54,7 @@ export function SortPill({ current }: { current: SortKey }) {
         type="button"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="h-full whitespace-nowrap px-[20px]"
+        className="h-full whitespace-nowrap px-[20px] max-lg:px-[14px]"
       >
         Sortiraj po
       </button>
