@@ -37,6 +37,13 @@ npx supabase db push
 npm run db:types   # osveži src/lib/supabase/database.types.ts
 ```
 
+## Okruženja
+
+- **Produkcija**: grana `main`, adresa sajamonline.com, prava Supabase baza. Pod lozinkom (`SAJAM_LOZINKA`) do lansiranja.
+- **Staging (probna verzija)**: grana `staging`, adresa sajam-git-staging-sajam.vercel.app, odvojena probna Supabase baza (promenljive u Vercelu važe samo za granu `staging`). Takođe pod lozinkom, imejlovi se ne šalju.
+
+Izmene se prvo isprobaju na stagingu, pa tek onda idu na produkciju.
+
 ## Struktura
 
 - `src/app` – stranice
