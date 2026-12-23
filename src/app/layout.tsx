@@ -5,7 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { AuthModal } from "@/components/auth/AuthModal";
 import { Suspense } from "react";
 import "./globals.css";
-import { SITE_URL } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_PUBLIC, SITE_URL } from "@/lib/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -27,9 +27,12 @@ const sourceSerif = Source_Serif_4({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Sajam",
-  description:
-    "Kupuj i prodaj knjige, muziku, igre, mange, stripove i opremu.",
+  title: SITE_NAME,
+  description: SITE_DESCRIPTION,
+  // Dok sajt nije javan, nijedna stranica se ne indeksira (vidi SITE_PUBLIC).
+  robots: SITE_PUBLIC ? undefined : { index: false, follow: false },
+  openGraph: { siteName: SITE_NAME, locale: "sr_RS", type: "website", description: SITE_DESCRIPTION },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

@@ -302,14 +302,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "avatar_url": string | null,"bio": string | null,"blocked_at": string | null,"city": string | null,"created_at": string,"display_name": string,"id": string,"is_admin": boolean,"ships_within_days": number | null,"updated_at": string,"username": string
+                    "avatar_url": string | null,"bio": string | null,"blocked_at": string | null,"city": string | null,"created_at": string,"display_name": string,"email_notifications": boolean,"id": string,"is_admin": boolean,"ships_within_days": number | null,"updated_at": string,"username": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "avatar_url"?: string | null,"bio"?: string | null,"city"?: string | null,"created_at"?: string,"display_name": string,"id": string,"is_admin"?: boolean,"ships_within_days"?: number | null,"updated_at"?: string,"username": string
+                    "avatar_url"?: string | null,"bio"?: string | null,"city"?: string | null,"created_at"?: string,"display_name": string,"email_notifications"?: boolean,"id": string,"is_admin"?: boolean,"ships_within_days"?: number | null,"updated_at"?: string,"username": string
                   }
                   Update: {
-                    "avatar_url"?: string | null,"bio"?: string | null,"city"?: string | null,"created_at"?: string,"display_name"?: string,"id"?: string,"is_admin"?: boolean,"ships_within_days"?: number | null,"updated_at"?: string,"username"?: string
+                    "avatar_url"?: string | null,"bio"?: string | null,"city"?: string | null,"created_at"?: string,"display_name"?: string,"email_notifications"?: boolean,"id"?: string,"is_admin"?: boolean,"ships_within_days"?: number | null,"updated_at"?: string,"username"?: string
                   }
                   Relationships: [
                     

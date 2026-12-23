@@ -124,6 +124,23 @@ export async function getSimilarListings(l: CatalogListing, limit: number) {
   return pool.sort((a, b) => score(b) - score(a) || rank.get(a.id)! - rank.get(b.id)!).slice(0, limit);
 }
 
+// „Još ponuda za ovu knjigu“ (V, 23. 12. 2026): isti naslov kod drugih prodavaca, umesto
+// grupisanja u katalogu. Isto je ako se poklapa ISBN, ili naslov i autor (bez kvačica i velikih slova).
+export async function getOtherOffers(l: CatalogListing, limit: number) {
+  if (l.item_type !== "knjiga" || l.placeholder) return [];
+  const isbn = (s: string | null) => (s ?? "").replace(/[^0-9xX]/g, "").toUpperCase();
+  const key = (x: CatalogListing) => `${fold(x.title).trim()}|${foldName(x.author ?? "")}`;
+  const mine = isbn(l.isbn);
+  const items = (await available()).filter(
+    (x) =>
+      x.id !== l.id &&
+      x.item_type === "knjiga" &&
+      x.seller.username !== l.seller.username &&
+      ((mine && isbn(x.isbn) === mine) || key(x) === key(l)),
+  );
+  return sortListings(items, "cena-rastuce").slice(0, limit);
+}
+
 // Zadržava redosled, ali odlaže oglas kad bi isti prodavac imao više od `max` zaredom.
 function limitRuns(items: CatalogListing[], max: number): CatalogListing[] {
   const out: CatalogListing[] = [];

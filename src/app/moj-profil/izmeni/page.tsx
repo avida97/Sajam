@@ -18,6 +18,7 @@ export default async function EditProfilePage() {
         city: p.city,
         bio: p.bio,
         shipsWithinDays: p.ships_within_days,
+        emailNotifications: p.email_notifications ?? true,
       }}
       email={me.email}
     />

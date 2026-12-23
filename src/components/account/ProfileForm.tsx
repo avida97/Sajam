@@ -14,6 +14,7 @@ type Initial = {
   city: string | null;
   bio: string | null;
   shipsWithinDays: number | null;
+  emailNotifications: boolean;
 };
 
 const inputCls =
@@ -81,6 +82,7 @@ export function ProfileForm({ initial, email }: { initial: Initial; email: strin
         city: text("grad"),
         bio: text("bio"),
         ships_within_days: days ? Number(days) : null,
+        email_notifications: fd.get("obavestenja") === "on",
       })
       .eq("id", user.id);
     setSaving(false);
@@ -175,8 +177,20 @@ export function ProfileForm({ initial, email }: { initial: Initial; email: strin
             />
           </Field>
         </div>
+        <label className="col-span-2 flex items-start gap-[12px] text-[14px] leading-[1.4]">
+          <input
+            type="checkbox"
+            name="obavestenja"
+            defaultChecked={initial.emailNotifications}
+            className="mt-[2px] size-[16px] shrink-0 accent-black"
+          />
+          <span>
+            Pošalji mi imejl kad stigne nova poruka
+            <span className="block text-[13px] text-[#7c7c7c]">Imejl stiže ako poruku ne pročitaš na sajtu u roku od 10 minuta.</span>
+          </span>
+        </label>
         {email && (
-          <p className="col-span-2 text-[12px] text-[#7c7c7c]">Prijavljen nalog: {email}. Mejl se ne prikazuje drugima.</p>
+          <p className="col-span-2 text-[12px] text-[#7c7c7c]">Prijavljen nalog: {email}. Imejl se ne prikazuje drugima.</p>
         )}
       </div>
 

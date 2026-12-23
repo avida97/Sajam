@@ -16,7 +16,7 @@ import { countLabel } from "@/lib/plural";
 import { CATEGORIES, HIDDEN_FIELDS } from "@/lib/categories";
 import { CONDITIONS } from "@/lib/conditions";
 import { formatRsd, listingHref, parseListingId } from "@/lib/listings/params";
-import { getListing, getSellerListings, getSimilarListings } from "@/lib/listings/query";
+import { getListing, getOtherOffers, getSellerListings, getSimilarListings } from "@/lib/listings/query";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -52,7 +52,18 @@ async function load(slug: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const l = await load((await params).slug);
-  return { title: `${l.placeholder ? "Oglas" : l.title} | Sajam` };
+  if (l.placeholder) return { title: "Oglas | Sajam" };
+  const title = `${l.title}${l.author ? `, ${l.author}` : ""}`;
+  const condition = CONDITIONS.find((c) => c.value === l.condition)?.label;
+  const description = [formatRsd(l.price_rsd), condition, l.city].filter(Boolean).join(" · ");
+  const image = l.images[0];
+  return {
+    title: `${l.title} | Sajam`,
+    description,
+    alternates: { canonical: listingHref(l) },
+    // Kad se oglas podeli, prikazuje se prva fotografija proizvoda.
+    openGraph: { title, description, url: listingHref(l), images: image ? [{ url: image, alt: l.title }] : undefined },
+  };
 }
 
 const fmtDate = (iso: string) => {
@@ -71,12 +82,15 @@ export default async function ListingPage({ params }: Props) {
   const condition = CONDITIONS.find((c) => c.value === l.condition) ?? CONDITIONS[CONDITIONS.length - 1];
   const hidden = HIDDEN_FIELDS[l.item_type];
   const title = l.placeholder ? "Naziv proizvoda" : l.title;
-  const [similar, fromSeller, me, stats] = await Promise.all([
-    getSimilarListings(l, 30),
+  const [offers, similarAll, fromSeller, me, stats] = await Promise.all([
+    getOtherOffers(l, 30),
+    getSimilarListings(l, 40),
     getSellerListings(l, 30),
     getCurrentUser(),
     l.placeholder ? null : getSellerStats(l.seller.username),
   ]);
+  const offerIds = new Set(offers.map((o) => o.id));
+  const similar = similarAll.filter((x) => !offerIds.has(x.id)).slice(0, 30);
   const favCount = l.placeholder ? 0 : await getFavoriteCount(l.id);
   const own = !!me?.profile && me.profile.username === l.seller.username;
 
@@ -305,6 +319,7 @@ export default async function ListingPage({ params }: Props) {
         </div>
       </section>
 
+      <ProductCarousel title="Još ponuda za ovu knjigu" listings={offers} />
       <ProductCarousel title="Slični proizvodi" href={sub ? `/${category.slug}/${sub.slug}` : `/${category.slug}`} listings={similar} />
       <ProductCarousel title="Još od istog prodavca" href={`/prodavac/${l.seller.username}`} listings={fromSeller} />
     </>
