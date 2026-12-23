@@ -2,6 +2,9 @@
 export const SITE_URL = "https://sajamonline.com";
 export const CONTACT_EMAIL = "kontakt@sajamonline.com";
 
+// Ko upravlja sajtom (pravne stranice). Odluka V 23. 12. 2026: fizičko lice, samo ime.
+export const OPERATOR_NAME = "Vida Antonijević";
+
 // Nalozi na mrežama (Instagram i Facebook, 23. 12. 2026). LinkedIn sklonjen dok se ne otvori.
 export const SOCIAL_LINKS = {
   instagram: "https://www.instagram.com/sajamonline/",

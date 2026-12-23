@@ -1,8 +1,8 @@
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, OPERATOR_NAME } from "@/lib/site";
 
 // Pravne stranice (odluka V 11. 11. 2026): uslovi korišćenja, politika privatnosti i kolačića.
 // Tekst opisuje kako sajt stvarno radi u MVP-u (dogovor porukama, bez plaćanja preko Sajma).
-// Pre lansiranja ga treba dopuniti podacima o firmi i dati pravniku na pregled.
+// Sajtom upravlja fizičko lice (odluka V 23. 12. 2026, OPERATOR_NAME u site.ts). Pre lansiranja dati pravniku na pregled.
 
 export type LegalDoc = {
   slug: string;
@@ -12,7 +12,7 @@ export type LegalDoc = {
   sections: Array<{ heading: string; paragraphs: string[] }>;
 };
 
-const UPDATED = "11. 11. 2026.";
+const UPDATED = "23. 12. 2026.";
 
 export const LEGAL_DOCS: LegalDoc[] = [
   {
@@ -26,6 +26,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
         heading: "Šta je Sajam",
         paragraphs: [
           "Sajam je mesto na kom ljudi objavljuju oglase za knjige, muziku, igre, mange, stripove i opremu, i dogovaraju kupovinu porukama.",
+          `Sajmom upravlja ${OPERATOR_NAME}. Kontakt: ${CONTACT_EMAIL}.`,
           "Sajam nije prodavac proizvoda iz oglasa i ne učestvuje u kupovini. Kupoprodajni dogovor nastaje direktno između kupca i prodavca, koji se sami dogovaraju o ceni, slanju i načinu plaćanja.",
         ],
       },
@@ -87,6 +88,12 @@ export const LEGAL_DOCS: LegalDoc[] = [
     intro:
       "Ovde piše koje podatke o tebi Sajam čuva, zašto ih čuva i kako možeš da ih vidiš, ispraviš ili obrišeš. Podatke obrađujemo u skladu sa Zakonom o zaštiti podataka o ličnosti Republike Srbije.",
     sections: [
+      {
+        heading: "Ko obrađuje podatke",
+        paragraphs: [
+          `Rukovalac podacima je ${OPERATOR_NAME}. Za sva pitanja o podacima piši na ${CONTACT_EMAIL}.`,
+        ],
+      },
       {
         heading: "Koje podatke čuvamo",
         paragraphs: [
