@@ -131,9 +131,9 @@ export default async function ListingPage({ params }: Props) {
     <>
       {!l.placeholder && !own && <ViewCounter listingId={l.id} />}
       {/* Hero: galerija levo, siva kolona sa podacima desno */}
-      <section className="relative mx-auto h-[838px] max-w-site">
-        <div className="absolute inset-y-0 left-1/2 w-1/2 bg-[#f5f6f8]" />
-        <nav aria-label="Putanja" className="absolute left-1/2 top-[30px] z-10 flex -translate-x-1/2 items-center gap-[8px] text-[11px] text-[#666]">
+      <section className="relative mx-auto h-[838px] max-w-site max-lg:flex max-lg:h-auto max-lg:flex-col">
+        <div className="absolute inset-y-0 left-1/2 w-1/2 bg-[#f5f6f8] max-lg:hidden" />
+        <nav aria-label="Putanja" className="absolute left-1/2 top-[30px] z-10 flex -translate-x-1/2 items-center gap-[8px] text-[11px] text-[#666] max-lg:static max-lg:translate-x-0 max-lg:overflow-x-auto max-lg:whitespace-nowrap max-lg:px-[16px] max-lg:py-[14px] max-lg:[scrollbar-width:none]">
           <Link href="/">Početna strana</Link>
           <Image src="/icons/breadcrumb.svg" alt="" width={5} height={9} />
           <Link href={`/${category.slug}`}>{ALL_LABEL[category.slug]}</Link>
@@ -147,19 +147,19 @@ export default async function ListingPage({ params }: Props) {
           <span>{title}</span>
         </nav>
 
-        <div className="absolute left-[172px] top-[108px]">
+        <div className="absolute left-[172px] top-[108px] max-lg:static">
           <Gallery images={l.images} title={title} />
         </div>
 
-        <div className="absolute left-[842px] top-[108px] w-[416px] text-black">
+        <div className="absolute left-[842px] top-[108px] w-[416px] text-black max-lg:static max-lg:mt-[16px] max-lg:w-auto max-lg:bg-[#f5f6f8] max-lg:px-[16px] max-lg:pb-[32px] max-lg:pt-[24px]">
           <div className="flex justify-between">
-            <div className="flex w-[306px] flex-col gap-[16px] text-[16px]">
+            <div className="flex w-[306px] flex-col gap-[16px] text-[16px] max-lg:w-auto max-lg:min-w-0 max-lg:flex-1 max-lg:pr-[12px]">
               <h1 className="trim-cap font-semibold">{title}</h1>
               {l.author && <p className="trim-cap">{l.author}</p>}
             </div>
             <HeartButton listingId={l.placeholder ? 0 : l.id} variant="page" count={favCount} />
           </div>
-          <div className="mt-[16px] flex items-center gap-[8px] text-[14px] text-[#737373]">
+          <div className="mt-[16px] flex flex-wrap items-center gap-[8px] text-[14px] text-[#737373]">
             {meta.map((m, i) => (
               <span key={m} className="contents">
                 {i > 0 && <span className="size-[3px] rounded-full bg-[#737373]" />}
@@ -182,7 +182,7 @@ export default async function ListingPage({ params }: Props) {
           {own ? (
             <Link
               href={`/prodaj?izmeni=${l.id}`}
-              className="mt-[60px] flex h-[39px] w-[416px] items-center justify-center bg-black text-[13px] font-bold text-white"
+              className="mt-[60px] flex h-[39px] w-[416px] items-center justify-center bg-black text-[13px] font-bold text-white max-lg:mt-[28px] max-lg:h-[46px] max-lg:w-full"
             >
               IZMENI OGLAS
             </Link>
@@ -194,7 +194,7 @@ export default async function ListingPage({ params }: Props) {
                   : `${listingHref(l)}?nalog=prijava&posle=${encodeURIComponent(`/poruke?oglas=${l.id}`)}`
               }
               scroll={false}
-              className="mt-[60px] flex h-[39px] w-[416px] items-center justify-center bg-black text-[13px] font-bold text-white"
+              className="mt-[60px] flex h-[39px] w-[416px] items-center justify-center bg-black text-[13px] font-bold text-white max-lg:mt-[28px] max-lg:h-[46px] max-lg:w-full"
             >
               PITAJ PRODAVCA
             </Link>
@@ -202,7 +202,7 @@ export default async function ListingPage({ params }: Props) {
 
           {/* Knjige gore imaju sažetak (o čemu se radi), ostali proizvodi opis (odluka V 11. 11. 2026).
               Starije knjige bez sažetka i ovde prikazuju opis. */}
-          <div className="mt-[40px]">
+          <div className="mt-[40px] max-lg:mt-[32px]">
             <p className="trim-cap text-[14px] font-semibold">{topSummary ? "SAŽETAK" : "OPIS"}</p>
             <div className="mt-[22px]">
               <ReadMore text={topSummary ?? descriptionText} />
@@ -212,9 +212,9 @@ export default async function ListingPage({ params }: Props) {
       </section>
 
       {/* Detalji: prodavac, opis i podaci, dodatne informacije */}
-      <section className="mx-auto flex min-h-[609px] max-w-site pb-[40px] gap-[24px] pl-[182px] pt-[50px] text-black">
-        <div className="w-[306px]">
-          <h2 className="font-serif text-[36px] font-medium italic">Detalji</h2>
+      <section className="mx-auto flex min-h-[609px] max-w-site pb-[40px] gap-[24px] pl-[182px] pt-[50px] text-black max-lg:min-h-0 max-lg:flex-col max-lg:gap-0 max-lg:px-[16px] max-lg:pt-[32px]">
+        <div className="w-[306px] max-lg:w-auto">
+          <h2 className="font-serif text-[36px] font-medium italic max-lg:text-[28px]">Detalji</h2>
           <p className="trim-cap mt-[18px] text-[14px] font-semibold leading-[1.4]">PRODAVAC</p>
           <div className="mt-[12px] border-[0.5px] border-[#ccc] bg-white">
             <div className="border-b-[0.5px] border-[#ccc] p-[20px]">
@@ -229,7 +229,7 @@ export default async function ListingPage({ params }: Props) {
               </div>
               <Link
                 href={`/prodavac/${l.seller.username}`}
-                className="mt-[10px] flex h-[31px] w-[266px] items-center justify-center border-[0.5px] border-[#e1e1e1] bg-white text-[12px] font-bold"
+                className="mt-[10px] flex h-[31px] w-[266px] items-center justify-center border-[0.5px] max-lg:h-[40px] max-lg:w-full border-[#e1e1e1] bg-white text-[12px] font-bold"
               >
                 SVE PONUDE PRODAVCA
               </Link>
@@ -277,7 +277,7 @@ export default async function ListingPage({ params }: Props) {
           )}
         </div>
 
-        <div className="w-[416px] pt-[65px]">
+        <div className="w-[416px] pt-[65px] max-lg:w-auto max-lg:pt-[40px]">
           <div className="border-b-[0.5px] border-[#e1e1e1] pb-[18px]">
             <p className="trim-cap text-[14px] font-semibold leading-[1.4]">OPIS PROIZVODA</p>
             <div className="mt-[18px]">
@@ -285,7 +285,7 @@ export default async function ListingPage({ params }: Props) {
             </div>
           </div>
           <p className="trim-cap mt-[40px] text-[14px] font-semibold leading-[1.4]">DETALJI</p>
-          <dl className="mt-[19px] grid grid-cols-[86px_306px] gap-x-[24px] gap-y-[12px] text-[14px]">
+          <dl className="mt-[19px] grid grid-cols-[86px_306px] gap-x-[24px] max-lg:grid-cols-[86px_1fr] max-lg:gap-x-[16px] gap-y-[12px] text-[14px]">
             {details.map(([k, v]) => (
               <div key={k} className="contents">
                 <dt className="trim-cap">{k}</dt>
@@ -301,7 +301,7 @@ export default async function ListingPage({ params }: Props) {
           </dl>
         </div>
 
-        <div className="w-[306px] pt-[65px]">
+        <div className="w-[306px] pt-[65px] max-lg:w-auto max-lg:pt-[40px]">
           <p id="kako-ide-kupovina" className="trim-cap scroll-mt-[40px] text-[14px] font-semibold leading-[1.4]">PRVI PUT NA SAJMU?</p>
           <ul className="mt-[12px] flex flex-col gap-[10px]">
             {BUY_STEPS.map((step) => (

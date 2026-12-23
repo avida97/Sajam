@@ -19,9 +19,9 @@ export function Gallery({ images, title }: { images: string[]; title: string }) 
   }, [active]);
 
   return (
-    <div className="relative h-[660px] w-[436px]">
+    <div className="relative h-[660px] w-[436px] max-lg:h-auto max-lg:w-full">
       <div
-        className="relative ml-[10px] h-[554px] w-[416px] overflow-hidden bg-[#f5f6f8]"
+        className="relative ml-[10px] h-[554px] w-[416px] overflow-hidden bg-[#f5f6f8] max-lg:ml-0 max-lg:aspect-[416/554] max-lg:h-auto max-lg:w-full"
         tabIndex={many ? 0 : undefined}
         aria-label={many ? `Slika ${active + 1} od ${images.length}` : undefined}
         onKeyDown={(e) => {
@@ -30,7 +30,7 @@ export function Gallery({ images, title }: { images: string[]; title: string }) 
           if (e.key === "ArrowRight") go(1);
         }}
       >
-        {images[active] && <Image src={images[active]} alt={title} fill sizes="416px" className="object-cover" priority />}
+        {images[active] && <Image src={images[active]} alt={title} fill sizes="(max-width: 1023px) 100vw, 416px" className="object-cover" priority />}
         {many && (
           <>
             <Arrow dir="prev" onClick={() => go(-1)} />
@@ -41,15 +41,15 @@ export function Gallery({ images, title }: { images: string[]; title: string }) 
           </>
         )}
       </div>
-      <div className="relative mt-[20px] h-[86px]">
-        <div ref={strip} className="ml-[10px] flex w-[416px] gap-[12px] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="relative mt-[20px] h-[86px] max-lg:mt-[12px] max-lg:h-[70px]">
+        <div ref={strip} className="ml-[10px] flex w-[416px] gap-[12px] max-lg:ml-0 max-lg:w-full max-lg:gap-[8px] max-lg:px-[16px] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {thumbs.map((src, i) => (
             <button
               key={i}
               type="button"
               aria-label={`Slika ${i + 1}`}
               onClick={() => setActive(i)}
-              className={`relative size-[86px] shrink-0 overflow-hidden bg-[#f5f6f8] ${i === active ? "border-[1.5px] border-black" : ""}`}
+              className={`relative size-[86px] shrink-0 max-lg:size-[70px] overflow-hidden bg-[#f5f6f8] ${i === active ? "border-[1.5px] border-black" : ""}`}
             >
               {src && <Image src={src} alt="" fill sizes="86px" className="object-cover" />}
             </button>
@@ -60,7 +60,7 @@ export function Gallery({ images, title }: { images: string[]; title: string }) 
             type="button"
             aria-label="Sledeće slike"
             onClick={() => strip.current?.scrollBy({ left: 98 * 4, behavior: "smooth" })}
-            className="absolute left-[416px] top-[33px] size-[20px]"
+            className="absolute left-[416px] top-[33px] size-[20px] max-lg:hidden"
           >
             <Image src="/icons/thumb-next.svg" alt="" width={20} height={20} />
           </button>
