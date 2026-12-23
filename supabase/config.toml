@@ -244,6 +244,19 @@ otp_expiry = 3600
 # admin_email = "admin@email.com"
 # sender_name = "Admin"
 
+# Mejlovi na srpskom (u produkciji se nalepe u Supabase > Authentication > Emails).
+[auth.email.template.confirmation]
+subject = "Potvrdi imejl za Sajam"
+content_path = "./supabase/templates/potvrda.html"
+
+[auth.email.template.recovery]
+subject = "Nova lozinka za Sajam"
+content_path = "./supabase/templates/nova-lozinka.html"
+
+[auth.email.template.email_change]
+subject = "Potvrdi novi imejl za Sajam"
+content_path = "./supabase/templates/promena-imejla.html"
+
 # Uncomment to customize email template
 # [auth.email.template.invite]
 # subject = "You have been invited"

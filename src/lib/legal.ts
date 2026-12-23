@@ -1,3 +1,5 @@
+import { CONTACT_EMAIL } from "@/lib/site";
+
 // Pravne stranice (odluka V 11. 11. 2026): uslovi korišćenja, politika privatnosti i kolačića.
 // Tekst opisuje kako sajt stvarno radi u MVP-u (dogovor porukama, bez plaćanja preko Sajma).
 // Pre lansiranja ga treba dopuniti podacima o firmi i dati pravniku na pregled.
@@ -73,7 +75,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
         heading: "Izmene uslova",
         paragraphs: [
           "Ove uslove možemo da menjamo kako se Sajam razvija. O važnim izmenama obaveštavamo unapred, na sajtu ili imejlom. Datum poslednje izmene piše na vrhu stranice.",
-          "Na ove uslove primenjuje se pravo Republike Srbije. Pitanja o uslovima možeš da nam pošalješ preko kontakt forme.",
+          `Na ove uslove primenjuje se pravo Republike Srbije. Pitanja o uslovima možeš da nam pošalješ preko kontakt forme ili na ${CONTACT_EMAIL}.`,
         ],
       },
     ],
@@ -122,7 +124,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
         heading: "Tvoja prava",
         paragraphs: [
           "Imaš pravo da saznaš koje podatke o tebi čuvamo, da ih ispraviš, da tražiš brisanje ili ograničenje obrade, da dobiješ svoje podatke i da uložiš prigovor. Većinu podataka možeš da izmeniš u podešavanjima profila.",
-          "Za sve ostalo piši nam preko kontakt forme. Ako misliš da podatke ne obrađujemo pravilno, možeš da se obratiš Povereniku za informacije od javnog značaja i zaštitu podataka o ličnosti.",
+          `Za sve ostalo piši nam preko kontakt forme ili na ${CONTACT_EMAIL}. Ako misliš da podatke ne obrađujemo pravilno, možeš da se obratiš Povereniku za informacije od javnog značaja i zaštitu podataka o ličnosti.`,
         ],
       },
       {
