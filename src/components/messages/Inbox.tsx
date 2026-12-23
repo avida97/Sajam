@@ -17,12 +17,16 @@ type Props = {
   selectedId: string | null;
   messages: ChatMessage[];
   draft: Draft | null;
+  // Telefon: true kad je razgovor izabran u adresi (?r= ili ?oglas=), pa se prikazuje samo on.
+  explicit?: boolean;
 };
 
 const QUICK = ["Zdravo, da li je proizvod još dostupan?", "Zdravo, u kakvom je stanju proizvod?"];
 
 // Ekrana nema u Figmi; napravljen od postojećih polja, dugmadi i kartica, za Ankin pregled.
-export function Inbox({ meId, conversations, selectedId, messages, draft }: Props) {
+export function Inbox({ meId, conversations, selectedId, messages, draft, explicit = false }: Props) {
+  // Na telefonu se vidi ili spisak razgovora ili jedan razgovor (sa dugmetom nazad).
+  const showThread = explicit && (!!draft || !!selectedId);
   const router = useRouter();
   const selected = conversations.find((c) => c.id === selectedId) ?? null;
 
@@ -66,14 +70,17 @@ export function Inbox({ meId, conversations, selectedId, messages, draft }: Prop
   }, [selected, router]);
 
   return (
-    <div className="mx-auto max-w-site px-[72px] pb-[80px] pt-[48px] text-black">
-      <h1 className="font-serif text-[36px] font-medium italic leading-none">Poruke</h1>
-      <p className="mt-[14px] text-[14px] text-[#52525b]">
+    <div className="mx-auto max-w-site px-[72px] pb-[80px] pt-[48px] text-black max-lg:px-0 max-lg:pb-0 max-lg:pt-0">
+      <h1 className={`font-serif text-[36px] font-medium italic leading-none max-lg:px-[16px] max-lg:pt-[24px] max-lg:text-[28px] ${showThread ? "max-lg:hidden" : ""}`}>Poruke</h1>
+      <p className={`mt-[14px] text-[14px] text-[#52525b] max-lg:px-[16px] ${showThread ? "max-lg:hidden" : ""}`}>
         Ovde se dogovaraš sa kupcima i prodavcima o ceni, slanju i preuzimanju.
       </p>
 
-      <div className="mt-[32px] grid h-[640px] grid-cols-[340px_1fr] border-[0.5px] border-[#e1e1e1]">
-        <ConversationList conversations={conversations} selectedId={draft ? null : selectedId} />
+      <div className={`mt-[32px] grid h-[640px] grid-cols-[340px_1fr] border-[0.5px] border-[#e1e1e1] max-lg:grid-cols-1 max-lg:border-x-0 ${showThread ? "max-lg:mt-0 max-lg:h-[calc(100dvh-56px)] max-lg:border-t-0" : "max-lg:mt-[20px] max-lg:h-auto max-lg:min-h-[50vh]"}`}>
+        <div className={`contents ${showThread ? "max-lg:hidden" : ""}`}>
+          <ConversationList conversations={conversations} selectedId={draft ? null : selectedId} />
+        </div>
+        <div className={`contents ${showThread ? "" : "max-lg:hidden"}`}>
         {draft ? (
           <Thread
             key={`novi-${draft.listing.id}`}
@@ -96,10 +103,11 @@ export function Inbox({ meId, conversations, selectedId, messages, draft }: Prop
             messages={dedupe([...messages, ...incoming])}
           />
         ) : (
-          <div className="flex items-center justify-center px-[40px] text-center text-[14px] text-[#71717a]">
+          <div className="flex items-center justify-center px-[40px] text-center text-[14px] text-[#71717a] max-lg:hidden">
             Kad pitaš prodavca nešto o oglasu, razgovor će se pojaviti ovde.
           </div>
         )}
+        </div>
       </div>
     </div>
   );
@@ -256,7 +264,10 @@ function Thread({
 
   return (
     <section aria-label={`Razgovor sa ${other.displayName}`} className="flex min-h-0 flex-col">
-      <header className="flex items-center gap-[14px] border-b-[0.5px] border-[#e1e1e1] px-[20px] py-[14px]">
+      <header className="flex items-center gap-[14px] border-b-[0.5px] border-[#e1e1e1] px-[20px] py-[14px] max-lg:gap-[10px] max-lg:px-[12px]">
+        <Link href="/poruke" aria-label="Svi razgovori" className="-ml-[4px] flex size-[32px] shrink-0 items-center justify-center lg:hidden">
+          <Image src="/icons/chevron-right.svg" alt="" width={8} height={14} className="rotate-180" />
+        </Link>
         <Link href={listing.href} className="shrink-0">
           <Thumb src={listing.image} className="h-[56px] w-[44px]" />
         </Link>
@@ -277,7 +288,7 @@ function Thread({
           href={other.username ? `/prodavac/${other.username}` : "#"}
           className="flex shrink-0 items-center gap-[10px] text-right"
         >
-          <span>
+          <span className="max-lg:hidden">
             <span className="block text-[13px] font-semibold">{other.displayName}</span>
             <span className="block text-[11px] text-[#71717a]">{role === "kupac" ? "Prodavac" : "Kupac"}</span>
           </span>
@@ -289,7 +300,7 @@ function Thread({
         </Link>
       </header>
       {canReview && (
-        <div className="flex items-center justify-between gap-[16px] border-b-[0.5px] border-[#e1e1e1] bg-[#f5f6f8] px-[20px] py-[12px] text-[13px]">
+        <div className="flex items-center justify-between gap-[16px] border-b-[0.5px] border-[#e1e1e1] bg-[#f5f6f8] px-[20px] py-[12px] text-[13px] max-lg:px-[12px]">
           <span>Prodavac je označio da je proizvod prodat tebi. Kako je prošla kupovina?</span>
           <Link
             href={`/recenzija/${listing.id}`}
@@ -300,7 +311,7 @@ function Thread({
         </div>
       )}
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-[24px] py-[20px]" aria-live="polite">
+      <div className="min-h-0 flex-1 overflow-y-auto px-[24px] py-[20px] max-lg:px-[12px]" aria-live="polite">
         {draft && (
           <div className="mx-auto max-w-[420px] py-[30px] text-center text-[13px] leading-[1.6] text-[#52525b]">
             {draft.open ? (
@@ -341,7 +352,7 @@ function Thread({
                   <span className="my-[12px] self-center text-[11px] font-medium text-[#71717a]">{day}</span>
                 )}
                 <span
-                  className={`max-w-[70%] whitespace-pre-wrap break-words px-[14px] py-[10px] text-[14px] leading-[1.45] ${
+                  className={`max-w-[70%] max-lg:max-w-[85%] whitespace-pre-wrap break-words px-[14px] py-[10px] text-[14px] leading-[1.45] ${
                     mine ? "self-end bg-ink text-white" : "self-start bg-[#f5f6f8]"
                   }`}
                 >
@@ -360,7 +371,7 @@ function Thread({
 
       {!closed && (
         <form
-          className="border-t-[0.5px] border-[#e1e1e1] px-[20px] py-[14px]"
+          className="border-t-[0.5px] border-[#e1e1e1] px-[20px] py-[14px] max-lg:px-[12px] max-lg:py-[10px]"
           onSubmit={(e) => {
             e.preventDefault();
             send();
@@ -386,7 +397,7 @@ function Thread({
               maxLength={4000}
               aria-label="Poruka"
               placeholder="Napiši poruku…"
-              className="min-h-[46px] flex-1 resize-none border border-black px-[12px] py-[10px] text-[14px] leading-[1.4] focus:outline-none"
+              className="min-h-[46px] min-w-0 flex-1 resize-none border border-black px-[12px] py-[10px] text-[14px] max-lg:text-[16px] leading-[1.4] focus:outline-none"
             />
             <button
               type="submit"

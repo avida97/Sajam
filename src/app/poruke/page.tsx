@@ -56,6 +56,7 @@ export default async function MessagesPage({ searchParams }: Props) {
       selectedId={selected?.id ?? null}
       messages={messages}
       draft={draft}
+      explicit={!!draft || !!r}
     />
   );
 }

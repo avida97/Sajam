@@ -1,12 +1,14 @@
 import Image from "next/image";
 import { ButtonPair, InfoCards, MixedTitle } from "@/components/info/InfoBlocks";
+import { SOCIAL_LINKS } from "@/lib/site";
 
-// Adrese naloga na mrežama još nisu poznate; dodaju se kad budu otvoreni (isto kao u footeru).
+// Adrese naloga su u src/lib/site.ts (isto kao u footeru).
 const SOCIALS = [
-  { name: "Instagram", icon: "instagram" },
-  { name: "Facebook", icon: "facebook" },
-  { name: "LinkedIn", icon: "linkedin" },
+  { name: "Instagram", icon: "instagram", href: SOCIAL_LINKS.instagram || "#" },
+  { name: "Facebook", icon: "facebook", href: SOCIAL_LINKS.facebook || "#" },
+  { name: "LinkedIn", icon: "linkedin", href: SOCIAL_LINKS.linkedin || "#" },
 ];
+const external = (href: string) => (href !== "#" ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
 // Redosled slika kao u Figmi (kasete prve); na 4. i 8. je ikonica videa umesto Instagrama.
 const STRIP = [10, 1, 2, 3, 4, 5, 6, 7, 8, 9];
@@ -63,7 +65,8 @@ export function ContactPage() {
           {SOCIALS.map((s) => (
             <a
               key={s.name}
-              href="#"
+              href={s.href}
+              {...external(s.href)}
               aria-label={s.name}
               className="group relative flex size-[30px] items-center justify-center rounded-full bg-[#f5f6f8] transition-colors hover:bg-black hover:shadow-[0_0_0_3px_#fff,0_0_0_5px_#000] focus-visible:bg-black focus-visible:outline-none"
             >
@@ -75,7 +78,7 @@ export function ContactPage() {
         {/* Hover (Figma „INSTAGRAM IMAGES“ 842:17661): zamućenje, tamni sloj i ikonica objave. */}
         <div className="mt-[47px] flex w-full justify-center gap-[10px] overflow-hidden max-lg:justify-start max-lg:overflow-x-auto max-lg:[scrollbar-width:none]">
           {STRIP.map((file, i) => (
-            <a key={i} href="#" aria-label="Objava na Instagramu" className="group relative size-[196px] shrink-0 overflow-hidden max-lg:size-[140px]">
+            <a key={i} href={SOCIAL_LINKS.instagram || "#"} {...external(SOCIAL_LINKS.instagram || "#")} aria-label="Sajam na Instagramu" className="group relative size-[196px] shrink-0 overflow-hidden max-lg:size-[140px]">
               <Image
                 src={`/images/kontakt/mreze-${file}.png`}
                 alt=""

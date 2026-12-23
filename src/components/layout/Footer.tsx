@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SOCIAL_LINKS } from "@/lib/site";
 import { MainButton } from "@/components/ui/MainButton";
 
 // Footer iz Figme (komponenta „Footer“, 725:16773), sa tekstovima na srpskom.
@@ -43,11 +44,11 @@ const COLUMNS = [
   },
 ];
 
-// Adrese naloga na mrežama još nisu poznate; dodaju se kad budu otvoreni.
+// Adrese naloga su u src/lib/site.ts; Facebook i LinkedIn još ne postoje.
 const SOCIALS = [
-  { name: "Instagram", icon: "/icons/social-instagram.svg", href: "#" },
-  { name: "Facebook", icon: "/icons/social-facebook.svg", href: "#" },
-  { name: "LinkedIn", icon: "/icons/social-linkedin.svg", href: "#" },
+  { name: "Instagram", icon: "/icons/social-instagram.svg", href: SOCIAL_LINKS.instagram || "#" },
+  { name: "Facebook", icon: "/icons/social-facebook.svg", href: SOCIAL_LINKS.facebook || "#" },
+  { name: "LinkedIn", icon: "/icons/social-linkedin.svg", href: SOCIAL_LINKS.linkedin || "#" },
 ];
 
 export function Footer() {
@@ -90,7 +91,12 @@ export function Footer() {
             <p className="mr-[24px] text-[12px] leading-[0.95] tracking-[-0.12px]">Prati nas</p>
             <div className="flex items-center gap-[24px]">
               {SOCIALS.map((s) => (
-                <a key={s.name} href={s.href} aria-label={s.name}>
+                <a
+                  key={s.name}
+                  href={s.href}
+                  aria-label={s.name}
+                  {...(s.href !== "#" && { target: "_blank", rel: "noopener noreferrer" })}
+                >
                   <Image src={s.icon} alt="" width={16} height={16} />
                 </a>
               ))}

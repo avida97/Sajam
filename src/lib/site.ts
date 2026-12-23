@@ -2,6 +2,13 @@
 export const SITE_URL = "https://sajamonline.com";
 export const CONTACT_EMAIL = "kontakt@sajamonline.com";
 
+// Nalozi na mrežama (Instagram otvoren 23. 12. 2026). Prazno = nalog još ne postoji.
+export const SOCIAL_LINKS = {
+  instagram: "https://www.instagram.com/sajamonline/",
+  facebook: "",
+  linkedin: "",
+};
+
 // Dok je sajt privatan (odluka V), pretraživači ne smeju da ga indeksiraju. Na lansiranju se u
 // Vercel-u doda promenljiva SAJAM_JAVNO=1 i robots.txt, sitemap i meta oznake se same otvore.
 export const SITE_PUBLIC = process.env.SAJAM_JAVNO === "1";
