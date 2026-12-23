@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { Inter, Poppins, Source_Serif_4 } from "next/font/google";
 import { NavBar } from "@/components/layout/NavBar";
 import { Footer } from "@/components/layout/Footer";
+import { AuthModal } from "@/components/auth/AuthModal";
+import { Suspense } from "react";
 import "./globals.css";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_PUBLIC, SITE_URL } from "@/lib/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -18,14 +21,18 @@ const poppins = Poppins({
 const sourceSerif = Source_Serif_4({
   variable: "--font-source-serif",
   subsets: ["latin", "latin-ext"],
-  weight: ["600"],
+  weight: ["500", "600", "700"],
   style: ["italic"],
 });
 
 export const metadata: Metadata = {
-  title: "Sajam",
-  description:
-    "Kupuj i prodaj polovne knjige, muziku, igre, mange, stripove i opremu.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_NAME,
+  description: SITE_DESCRIPTION,
+  // Dok sajt nije javan, nijedna stranica se ne indeksira (vidi SITE_PUBLIC).
+  robots: SITE_PUBLIC ? undefined : { index: false, follow: false },
+  openGraph: { siteName: SITE_NAME, locale: "sr_RS", type: "website", description: SITE_DESCRIPTION },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
@@ -42,6 +49,9 @@ export default function RootLayout({
         <NavBar />
         <main className="min-h-[50vh]">{children}</main>
         <Footer />
+        <Suspense>
+          <AuthModal />
+        </Suspense>
       </body>
     </html>
   );
