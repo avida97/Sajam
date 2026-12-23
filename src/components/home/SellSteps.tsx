@@ -86,7 +86,7 @@ export function SellSteps() {
   const [active, setActive] = useState(0);
 
   return (
-    <section className="mx-auto h-[792px] max-w-site pt-[50px] max-lg:h-auto max-lg:pb-[24px] max-lg:pt-[48px]">
+    <section className="mx-auto h-[792px] max-w-site pt-[50px] max-lg:h-auto max-lg:pb-[48px] max-lg:pt-[64px]">
       <div className="mx-auto flex w-[416px] max-w-full flex-col items-center px-[16px] text-center">
         <h2 className="trim-cap text-[48px] font-semibold leading-[1.1] tracking-[-2.4px] text-black max-lg:text-[34px] max-lg:tracking-[-1.5px]">
           Kako se <span className="font-serif text-[56px] font-semibold italic tracking-[-2.24px] max-lg:text-[40px] max-lg:tracking-[-1.5px]">prodaje</span> na

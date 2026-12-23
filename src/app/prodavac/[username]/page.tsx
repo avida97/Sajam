@@ -110,7 +110,7 @@ export default async function SellerPage({ params, searchParams }: Props) {
               <Empty title="Još nema ocena" text="Ocene ostavljaju kupci posle kupovine." />
             )
           ) : forSale.length ? (
-            <div className="grid grid-cols-5 gap-x-[24px] gap-y-[40px] max-lg:grid-cols-2 max-lg:gap-x-[12px] max-lg:gap-y-[28px]">
+            <div className="grid grid-cols-5 gap-x-[24px] gap-y-[40px] max-lg:grid-cols-2 max-lg:gap-x-[12px] max-lg:gap-y-[36px]">
               {forSale.map((l) => (
                 <div key={l.id} className="relative">
                   <ProductCard listing={l} />

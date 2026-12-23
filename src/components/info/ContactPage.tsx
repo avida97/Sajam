@@ -6,7 +6,6 @@ import { SOCIAL_LINKS } from "@/lib/site";
 const SOCIALS = [
   { name: "Instagram", icon: "instagram", href: SOCIAL_LINKS.instagram || "#" },
   { name: "Facebook", icon: "facebook", href: SOCIAL_LINKS.facebook || "#" },
-  { name: "LinkedIn", icon: "linkedin", href: SOCIAL_LINKS.linkedin || "#" },
 ];
 const external = (href: string) => (href !== "#" ? { target: "_blank", rel: "noopener noreferrer" } : {});
 

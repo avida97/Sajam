@@ -47,7 +47,7 @@ const TILES = [
 export function BlogHomeSection({ posts }: { posts: BlogPost[] }) {
   if (posts.length < TILES.length) return null;
   return (
-    <section className="mx-auto h-[978px] max-w-site pt-[50px] max-lg:h-auto max-lg:pb-[24px]">
+    <section className="mx-auto h-[978px] max-w-site pt-[50px] max-lg:h-auto max-lg:pb-[48px] max-lg:pt-[64px]">
       <BlogHeading>
         <MainButton href="/blog" size="md" className="mt-[35px]">
           Istraži još blogova

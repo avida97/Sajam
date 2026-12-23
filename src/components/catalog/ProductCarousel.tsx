@@ -46,7 +46,7 @@ export function ProductCarousel({
   if (listings.length === 0) return null;
 
   return (
-    <section className="mx-auto h-[633px] max-w-site pt-[50px] max-lg:h-auto max-lg:pb-[16px] max-lg:pt-[40px]">
+    <section className="mx-auto h-[633px] max-w-site pt-[50px] max-lg:h-auto max-lg:pb-[40px] max-lg:pt-[64px]">
       <div className="flex items-start justify-between px-[72px] max-lg:items-center max-lg:px-[16px]">
         <h2 className="trim-cap font-serif text-[36px] font-medium italic leading-[0.95] tracking-[-1.08px] text-black max-lg:text-[26px]">
           {title}
@@ -63,7 +63,7 @@ export function ProductCarousel({
         )}
       </div>
 
-      <div className="relative mx-[48px] mt-[40px] h-[469px] max-lg:mx-0 max-lg:mt-[20px] max-lg:h-auto">
+      <div className="relative mx-[48px] mt-[40px] h-[469px] max-lg:mx-0 max-lg:mt-[28px] max-lg:h-auto">
         <div
           ref={track}
           className="mx-[24px] flex snap-x snap-mandatory gap-[24px] overflow-x-auto max-lg:mx-0 max-lg:scroll-px-[16px] max-lg:gap-[12px] max-lg:px-[16px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"

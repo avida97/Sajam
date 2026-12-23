@@ -44,11 +44,10 @@ const COLUMNS = [
   },
 ];
 
-// Adrese naloga su u src/lib/site.ts; Facebook i LinkedIn još ne postoje.
+// Adrese naloga su u src/lib/site.ts.
 const SOCIALS = [
   { name: "Instagram", icon: "/icons/social-instagram.svg", href: SOCIAL_LINKS.instagram || "#" },
   { name: "Facebook", icon: "/icons/social-facebook.svg", href: SOCIAL_LINKS.facebook || "#" },
-  { name: "LinkedIn", icon: "/icons/social-linkedin.svg", href: SOCIAL_LINKS.linkedin || "#" },
 ];
 
 export function Footer() {

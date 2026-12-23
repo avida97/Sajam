@@ -74,7 +74,7 @@ export function InfoCards({
   expand?: boolean;
 }) {
   return (
-    <div className="info-cards mx-auto flex max-w-site justify-center gap-[24px] px-[72px] max-lg:flex-col max-lg:gap-[12px] max-lg:px-[16px]">
+    <div className="info-cards mx-auto flex max-w-site justify-center gap-[24px] px-[72px] max-lg:flex-col max-lg:gap-[16px] max-lg:px-[16px]">
       {cards.map((c) => (
         <div
           key={c.title}

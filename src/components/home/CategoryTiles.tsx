@@ -13,11 +13,11 @@ const TILES = [
 
 export function CategoryTiles() {
   return (
-    <section className="mx-auto h-[430px] max-w-site pt-[50px] max-lg:h-auto max-lg:pt-[40px]">
+    <section className="mx-auto h-[430px] max-w-site pt-[50px] max-lg:h-auto max-lg:pb-[24px] max-lg:pt-[64px]">
       <h2 className="trim-cap text-center font-serif text-[36px] max-lg:text-[26px] font-medium italic leading-[0.95] tracking-[-1.08px] text-black">
         Istraži po kategoriji
       </h2>
-      <div className="mx-auto mt-[40px] flex w-[1076px] gap-[24px] max-lg:mt-[24px] max-lg:w-auto max-lg:gap-[12px] max-lg:overflow-x-auto max-lg:px-[16px] max-lg:[scrollbar-width:none]">
+      <div className="mx-auto mt-[40px] flex w-[1076px] gap-[24px] max-lg:mt-[28px] max-lg:w-auto max-lg:gap-[12px] max-lg:overflow-x-auto max-lg:px-[16px] max-lg:[scrollbar-width:none]">
         {TILES.map((t) => (
           <Link key={t.slug} href={`/${t.slug}`} className="group flex w-[196px] shrink-0 flex-col items-center gap-[24px] max-lg:w-[120px] max-lg:gap-[14px]">
             <span className="relative block size-[196px] overflow-hidden bg-[#f5f6f8] max-lg:size-[120px]">

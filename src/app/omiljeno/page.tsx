@@ -50,7 +50,7 @@ export default async function FavoritesPage({ searchParams }: Props) {
             <FavoritesControls categories={categories} kategorija={kategorija ?? ""} sort={sort ?? "najnovije"} />
           </div>
           {items.length ? (
-            <div className="mt-[16px] grid grid-cols-[repeat(5,196px)] gap-x-[24px] gap-y-[50px] max-lg:grid-cols-2 max-lg:gap-x-[12px] max-lg:gap-y-[28px]">
+            <div className="mt-[16px] grid grid-cols-[repeat(5,196px)] gap-x-[24px] gap-y-[50px] max-lg:grid-cols-2 max-lg:gap-x-[12px] max-lg:gap-y-[36px]">
               {items.map((l) => (
                 <div key={l.id} className="relative">
                   <ProductCard listing={l} />

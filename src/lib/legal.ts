@@ -25,7 +25,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
       {
         heading: "Šta je Sajam",
         paragraphs: [
-          "Sajam je mesto na kom ljudi objavljuju oglase za polovne i nove knjige, muziku, igre, mange, stripove i opremu, i dogovaraju kupovinu porukama.",
+          "Sajam je mesto na kom ljudi objavljuju oglase za knjige, muziku, igre, mange, stripove i opremu, i dogovaraju kupovinu porukama.",
           "Sajam nije prodavac proizvoda iz oglasa i ne učestvuje u kupovini. Kupoprodajni dogovor nastaje direktno između kupca i prodavca, koji se sami dogovaraju o ceni, slanju i načinu plaćanja.",
         ],
       },

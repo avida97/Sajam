@@ -48,7 +48,7 @@ export function PopularAuthors({ authors }: { authors: string[] }) {
 
   return (
     <section className="bg-[#f5f6f8]">
-      <div className="mx-auto flex h-[383px] w-[856px] flex-col items-center pt-[59px] max-lg:h-auto max-lg:w-auto max-lg:px-[16px] max-lg:pb-[40px] max-lg:pt-[40px]">
+      <div className="mx-auto flex h-[383px] w-[856px] flex-col items-center pt-[59px] max-lg:h-auto max-lg:w-auto max-lg:px-[16px] max-lg:pb-[56px] max-lg:pt-[56px]">
         <h2 className="trim-cap text-center font-serif text-[36px] font-medium italic leading-[0.95] tracking-[-1.08px] text-black max-lg:text-[26px]">
           Najpopularniji autori
         </h2>

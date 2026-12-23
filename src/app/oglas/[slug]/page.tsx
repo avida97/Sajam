@@ -151,7 +151,7 @@ export default async function ListingPage({ params }: Props) {
           <Gallery images={l.images} title={title} />
         </div>
 
-        <div className="absolute left-[842px] top-[108px] w-[416px] text-black max-lg:static max-lg:mt-[16px] max-lg:w-auto max-lg:bg-[#f5f6f8] max-lg:px-[16px] max-lg:pb-[32px] max-lg:pt-[24px]">
+        <div className="absolute left-[842px] top-[108px] w-[416px] text-black max-lg:static max-lg:mt-[16px] max-lg:w-auto max-lg:bg-[#f5f6f8] max-lg:px-[16px] max-lg:pb-[40px] max-lg:pt-[28px]">
           <div className="flex justify-between">
             <div className="flex w-[306px] flex-col gap-[16px] text-[16px] max-lg:w-auto max-lg:min-w-0 max-lg:flex-1 max-lg:pr-[12px]">
               <h1 className="trim-cap font-semibold">{title}</h1>
@@ -212,7 +212,7 @@ export default async function ListingPage({ params }: Props) {
       </section>
 
       {/* Detalji: prodavac, opis i podaci, dodatne informacije */}
-      <section className="mx-auto flex min-h-[609px] max-w-site pb-[40px] gap-[24px] pl-[182px] pt-[50px] text-black max-lg:min-h-0 max-lg:flex-col max-lg:gap-0 max-lg:px-[16px] max-lg:pt-[32px]">
+      <section className="mx-auto flex min-h-[609px] max-w-site pb-[40px] gap-[24px] pl-[182px] pt-[50px] text-black max-lg:min-h-0 max-lg:flex-col max-lg:gap-0 max-lg:px-[16px] max-lg:pb-[56px] max-lg:pt-[48px]">
         <div className="w-[306px] max-lg:w-auto">
           <h2 className="font-serif text-[36px] font-medium italic max-lg:text-[28px]">Detalji</h2>
           <p className="trim-cap mt-[18px] text-[14px] font-semibold leading-[1.4]">PRODAVAC</p>
@@ -277,7 +277,7 @@ export default async function ListingPage({ params }: Props) {
           )}
         </div>
 
-        <div className="w-[416px] pt-[65px] max-lg:w-auto max-lg:pt-[40px]">
+        <div className="w-[416px] pt-[65px] max-lg:w-auto max-lg:pt-[56px]">
           <div className="border-b-[0.5px] border-[#e1e1e1] pb-[18px]">
             <p className="trim-cap text-[14px] font-semibold leading-[1.4]">OPIS PROIZVODA</p>
             <div className="mt-[18px]">
@@ -301,7 +301,7 @@ export default async function ListingPage({ params }: Props) {
           </dl>
         </div>
 
-        <div className="w-[306px] pt-[65px] max-lg:w-auto max-lg:pt-[40px]">
+        <div className="w-[306px] pt-[65px] max-lg:w-auto max-lg:pt-[56px]">
           <p id="kako-ide-kupovina" className="trim-cap scroll-mt-[40px] text-[14px] font-semibold leading-[1.4]">PRVI PUT NA SAJMU?</p>
           <ul className="mt-[12px] flex flex-col gap-[10px]">
             {BUY_STEPS.map((step) => (
