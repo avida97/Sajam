@@ -194,7 +194,11 @@ function GoogleButton({ onError }: { onError: (msg: string) => void }) {
       const after = params.get("posle") ?? pathname;
       const { error } = await createClient().auth.signInWithOAuth({
         provider: "google",
-        options: { redirectTo: `${location.origin}/auth/callback?next=${encodeURIComponent(after)}` },
+        options: {
+          redirectTo: `${location.origin}/auth/callback?next=${encodeURIComponent(after)}`,
+          // Google uvek pita koji nalog, i kad je u pregledaču prijavljen samo jedan.
+          queryParams: { prompt: "select_account" },
+        },
       });
       if (error) throw error;
     } catch {
