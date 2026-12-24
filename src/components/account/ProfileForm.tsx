@@ -49,6 +49,14 @@ export function ProfileForm({ initial, email }: { initial: Initial; email: strin
     const nameEl = form.elements.namedItem("ime") as HTMLInputElement;
     nameEl.setAttribute("aria-invalid", String(!name));
     if (!name) return nameEl.focus();
+    const userEl = form.elements.namedItem("korisnicko") as HTMLInputElement;
+    const username = String(fd.get("korisnicko") ?? "").trim().replace(/^@/, "").toLowerCase();
+    const badUser = !/^[a-z0-9_.]{3,30}$/.test(username);
+    userEl.setAttribute("aria-invalid", String(badUser));
+    if (badUser) {
+      setNotice("Korisničko ime: 3 do 30 znakova, samo mala slova, brojevi, tačka i donja crta.");
+      return userEl.focus();
+    }
 
     setSaving(true);
     setNotice("Čuvam…");
@@ -83,11 +91,17 @@ export function ProfileForm({ initial, email }: { initial: Initial; email: strin
         bio: text("bio"),
         ships_within_days: days ? Number(days) : null,
         email_notifications: fd.get("obavestenja") === "on",
+        ...(username !== initial.username ? { username } : {}),
       })
       .eq("id", user.id);
     setSaving(false);
+    if (error?.code === "23505") {
+      userEl.setAttribute("aria-invalid", "true");
+      userEl.focus();
+      return setNotice("Ovo korisničko ime je zauzeto. Izaberi drugo.");
+    }
     if (error) return setNotice("Profil nije sačuvan. Pokušaj ponovo.");
-    router.push(`/prodavac/${initial.username}`);
+    router.push(`/prodavac/${username}`);
     router.refresh();
   };
 
@@ -149,10 +163,13 @@ export function ProfileForm({ initial, email }: { initial: Initial; email: strin
         </Field>
         <Field label="Korisničko ime">
           <input
-            value={`@${initial.username}`}
-            readOnly
-            style={{ borderColor: "#dfdfdf" }}
-            className={`${inputCls} bg-[#f5f6f8] text-[#71717a]`}
+            name="korisnicko"
+            defaultValue={initial.username}
+            maxLength={31}
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            className={inputCls}
           />
         </Field>
         <Field label="Grad" optional>
