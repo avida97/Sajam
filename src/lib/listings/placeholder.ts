@@ -26,6 +26,7 @@ function build(): CatalogListing[] {
           description: null,
     summary: null,
     price_fixed: null,
+    collectible: false,
           publisher: null,
           language: null,
           page_count: null,

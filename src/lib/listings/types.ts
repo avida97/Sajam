@@ -11,6 +11,7 @@ export type CatalogListing = Pick<
   | "author"
   | "price_rsd"
   | "price_fixed"
+  | "collectible"
   | "condition"
   | "condition_note"
   | "item_type"
