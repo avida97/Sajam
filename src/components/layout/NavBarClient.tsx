@@ -215,16 +215,7 @@ function MobileBar({ user, authHref }: { user: NavUser; authHref: (v: "prijava" 
                   </span>
                 )}
               </Link>
-              <Link href="/poruke" aria-label="Poruke" className="relative block size-[28px] rounded-full bg-field">
-                {user.avatarUrl && (
-                  <Image src={user.avatarUrl} alt="" width={28} height={28} className="size-full rounded-full object-cover" />
-                )}
-                {user.unreadMessages > 0 && (
-                  <span className="absolute -right-[5px] -top-[4px] flex size-[15px] items-center justify-center rounded-full border-[1.5px] border-white bg-alert text-[8px] font-medium leading-none text-white">
-                    {user.unreadMessages > 9 ? "9+" : user.unreadMessages}
-                  </span>
-                )}
-              </Link>
+              <AccountMenu user={user} className="" />
             </>
           ) : (
             <Link href={authHref("prijava")} replace scroll={false} className="text-[14px] font-medium text-black">
@@ -418,7 +409,7 @@ function MegaMenu({ panel, onNavigate }: { panel: MenuPanel; onNavigate: () => v
 
 // Meni ispod slike profila. Nema ga u Figmi; napravljen od panela mega-menija (bela kartica,
 // zaobljena 10px, tekst 14px), za Ankin pregled.
-function AccountMenu({ user }: { user: NonNullable<NavUser> }) {
+function AccountMenu({ user, className = "ml-[26px]" }: { user: NonNullable<NavUser>; className?: string }) {
   const [open, setOpen] = useState(false);
   const router = useRouter();
   const ref = useRef<HTMLDivElement>(null);
@@ -446,7 +437,7 @@ function AccountMenu({ user }: { user: NonNullable<NavUser> }) {
   ];
 
   return (
-    <div ref={ref} className="relative ml-[26px]">
+    <div ref={ref} className={`relative ${className}`}>
       <button
         type="button"
         aria-label={`Moj nalog: ${user.displayName}`}
