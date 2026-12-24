@@ -234,6 +234,8 @@ function Start({
 }) {
   const [error, setError] = useState<string | null>(null);
   const login = mode === "prijava";
+  // Prozor otvoren iz forme „Postavi oglas“ ima svoj tekst (V, 24. 12. 2026).
+  const selling = useSearchParams().get("posle")?.startsWith("/prodaj") ?? false;
   return (
     <form
       className="px-[40px] pb-[70px] pt-[70px]"
@@ -243,9 +245,11 @@ function Start({
       }}
     >
       <Heading
-        title="Drago nam je što si tu!"
+        title={selling ? "Prijavi se da objaviš oglas" : "Drago nam je što si tu!"}
         text={
-          login
+          selling
+            ? "Prijavi se ili napravi nalog da objaviš oglas. Sve što je upisano u formu ostaje sačuvano."
+            : login
             ? "Prijavi se da pišeš prodavcima, čuvaš omiljene proizvode i objavljuješ oglase."
             : "Registruj se da pišeš prodavcima, čuvaš omiljene proizvode i objavljuješ oglase."
         }
