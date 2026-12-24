@@ -45,6 +45,8 @@ export default async function SearchPage({ searchParams }: Props) {
     return s ? `/pretraga?${s}` : "/pretraga";
   };
 
+  const filtered = Object.entries(sp).some(([k, v]) => !!v && !["strana", "sort", "kategorija"].includes(k));
+
   const groups: FilterGroup[] = [
     {
       kind: "check",
@@ -120,8 +122,9 @@ export default async function SearchPage({ searchParams }: Props) {
               </div>
             ) : (
               <p className="pt-[40px] text-[14px] leading-[1.5] text-black">
-                {filters.q ? `Nema proizvoda za „${filters.q}“.` : "Nema proizvoda za izabrane filtere."} Probaj sa
-                manje reči ili bez filtera.
+                {filtered
+                  ? `${filters.q ? `Nema proizvoda za „${filters.q}“.` : "Nema proizvoda za izabrane filtere."} Probaj sa manje reči ili bez filtera.`
+                  : "Ovde još nema proizvoda."}
               </p>
             )}
             <div className="mt-[80px] flex justify-center max-lg:mt-[48px]">
