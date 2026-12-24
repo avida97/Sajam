@@ -21,8 +21,11 @@ export function listingImageUrl(path: string) {
   return `${SUPABASE_URL}/storage/v1/object/public/listing-images/${path}`;
 }
 
+/** Oglasi nisu pročitani. Stranica tada prikazuje error.tsx, a ne praznu listu ili 404. */
+export class ListingsUnavailableError extends Error {}
+
 export async function loadDbListings(): Promise<CatalogListing[]> {
-  if (!isSupabaseConfigured) return [];
+  if (!isSupabaseConfigured) throw new ListingsUnavailableError("Supabase nije podešen.");
   // Uvek sveži oglasi: stranica se ne pravi unapred pri objavi sajta.
   await connection();
   const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_ANON_KEY, {
@@ -36,7 +39,7 @@ export async function loadDbListings(): Promise<CatalogListing[]> {
     .limit(5000);
   if (error) {
     console.error("Oglasi iz baze nisu učitani:", error.message);
-    return [];
+    throw new ListingsUnavailableError("Oglasi trenutno ne mogu da se učitaju.");
   }
 
   return (data ?? []).flatMap((r) => {

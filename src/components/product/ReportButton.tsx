@@ -104,18 +104,18 @@ export function ReportButton({ kind, listingId, userId, loggedIn }: Props) {
         {label}
       </button>
       {open && (
-        <div className="fixed inset-0 z-50 bg-black/50" onClick={close}>
+        <div className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/50" onClick={close}>
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="prijava-naslov"
             onClick={(e) => e.stopPropagation()}
-            className="relative mx-auto mt-[120px] w-[512px] bg-white px-[35px] pb-[30px] pt-[30px] text-black"
+            className="relative mx-auto mb-[40px] mt-[120px] w-[512px] bg-white px-[35px] pb-[30px] pt-[30px] text-black max-lg:mb-[24px] max-lg:mt-[24px] max-lg:w-[min(512px,calc(100%-24px))] max-lg:px-[20px]"
           >
-            <h2 id="prijava-naslov" className="font-serif text-[22px] font-medium italic">
+            <h2 id="prijava-naslov" className="font-serif text-[22px] font-medium italic max-lg:pr-[36px]">
               {label}
             </h2>
-            <button type="button" aria-label="Zatvori" onClick={close} className="absolute right-[35px] top-[30px] size-[17px]">
+            <button type="button" aria-label="Zatvori" onClick={close} className="absolute right-[35px] top-[30px] size-[17px] max-lg:right-[8px] max-lg:top-[26px] max-lg:flex max-lg:size-[40px] max-lg:items-center max-lg:justify-center">
               <Image src="/icons/close.svg" alt="" width={17} height={17} />
             </button>
 
@@ -162,7 +162,7 @@ export function ReportButton({ kind, listingId, userId, loggedIn }: Props) {
                   onChange={(e) => setDetails(e.target.value)}
                   maxLength={1000}
                   rows={4}
-                  className="mt-[8px] w-full resize-none border border-field px-[12px] py-[10px] text-[14px] outline-none focus:border-black"
+                  className="mt-[8px] w-full resize-none border border-field px-[12px] py-[10px] text-[14px] max-lg:text-[16px] outline-none focus:border-black"
                 />
                 {error && <p className="mt-[10px] text-[13px] text-[#b42318]">{error}</p>}
                 <button

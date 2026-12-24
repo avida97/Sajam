@@ -98,6 +98,9 @@ export async function CategoryPage({
     options: withSelected(facets.cities, filters.city).map((c) => ({ value: c, label: c })),
   });
 
+  // Prazna kategorija bez ijednog filtera nije isto što i filteri bez rezultata.
+  const filtered = Object.entries(searchParams).some(([k, v]) => !!v && !["strana", "sort"].includes(k));
+
   const pageHref = (p: number) => {
     const qs = new URLSearchParams();
     for (const [k, v] of Object.entries(searchParams)) if (typeof v === "string" && k !== "strana") qs.set(k, v);
@@ -161,10 +164,12 @@ export async function CategoryPage({
                 <p>
                   {filters.author
                     ? `Trenutno nema oglasa za autora ${filters.author}${Object.keys(searchParams).some((k) => !["autor", "strana", "sort"].includes(k)) ? " uz izabrane filtere" : ""}.`
-                    : "Nema proizvoda za izabrane filtere."}
+                    : filtered
+                      ? "Nema proizvoda za izabrane filtere."
+                      : "Ovde još nema proizvoda."}
                 </p>
-                <Link href={base} className="mt-[12px] inline-block text-[13px] font-medium underline">
-                  Obriši filtere
+                <Link href={filtered ? base : "/prodaj"} className="mt-[12px] inline-block text-[13px] font-medium underline">
+                  {filtered ? "Obriši filtere" : "Postavi oglas"}
                 </Link>
               </div>
             )}

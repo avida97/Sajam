@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { CONDITIONS } from "@/lib/conditions";
 
 // Podvučeno stanje („Kao novo“) otvara prozor „Stanje proizvoda“ (Figma 689:15133).
+// Kad je prozor viši od ekrana, skroluje se; na telefonu (max-lg:) je uži od ekrana.
 export function ConditionLink({ label }: { label: string }) {
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -20,18 +21,18 @@ export function ConditionLink({ label }: { label: string }) {
         {label}
       </button>
       {open && (
-        <div className="fixed inset-0 z-50 bg-black/50" onClick={() => setOpen(false)}>
+        <div className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/50" onClick={() => setOpen(false)}>
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="stanje-naslov"
             onClick={(e) => e.stopPropagation()}
-            className="relative mx-auto mt-[160px] w-[512px] bg-white px-[35px] pb-[30px] pt-[30px] text-black"
+            className="relative mx-auto mb-[40px] mt-[160px] w-[512px] bg-white px-[35px] pb-[30px] pt-[30px] text-black max-lg:mb-[24px] max-lg:mt-[24px] max-lg:w-[min(512px,calc(100%-24px))] max-lg:px-[20px]"
           >
             <h2 id="stanje-naslov" className="font-serif text-[22px] font-medium italic">
               Stanje proizvoda
             </h2>
-            <button type="button" aria-label="Zatvori" onClick={() => setOpen(false)} className="absolute right-[35px] top-[30px] size-[17px]">
+            <button type="button" aria-label="Zatvori" onClick={() => setOpen(false)} className="absolute right-[35px] top-[30px] size-[17px] max-lg:right-[8px] max-lg:top-[26px] max-lg:flex max-lg:size-[40px] max-lg:items-center max-lg:justify-center">
               <Image src="/icons/close.svg" alt="" width={17} height={17} />
             </button>
             <ul className="mt-[26px]">

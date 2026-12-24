@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { BUNDLE_RANGES } from "@/lib/genres";
 import { COLLECTIBLE_SUBCATEGORIES } from "@/lib/categories";
+import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { loadDbListings } from "./db";
 import { PLACEHOLDER_LISTINGS } from "./placeholder";
 import { foldName, getTrendingScores } from "./popularity";
@@ -9,12 +10,13 @@ import type { CatalogListing, ListingFilters, SortKey } from "./types";
 // 4 reda po 5 kartica, kao u Figmi (Products Knjige).
 export const PAGE_SIZE = 20;
 
-// Jedino mesto odakle stranice kataloga dobijaju oglase: iz baze, a dok u bazi
-// nema nijednog oglasa, iz probnih podataka. Za početak se oglasi učitavaju jednom po
+// Jedino mesto odakle stranice kataloga dobijaju oglase: iz baze. Probni podaci
+// služe samo za rad na računaru bez Supabase-a: posetilac ih nikad ne vidi, ni kad je baza
+// prazna ni kad čitanje ne uspe. Za početak se oglasi učitavaju jednom po
 // zahtevu i filtriraju ovde; kad ih bude više hiljada, filteri prelaze u SQL upit.
 const all = cache(async (): Promise<CatalogListing[]> => {
-  const fromDb = await loadDbListings();
-  return fromDb.length ? fromDb : PLACEHOLDER_LISTINGS;
+  if (!isSupabaseConfigured && !process.env.VERCEL) return PLACEHOLDER_LISTINGS;
+  return loadDbListings();
 });
 
 async function available(): Promise<CatalogListing[]> {

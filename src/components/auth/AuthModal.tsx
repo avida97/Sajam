@@ -12,6 +12,7 @@ import { SUPABASE_ANON_KEY, SUPABASE_URL } from "@/lib/supabase/env";
 // (914:29648), „Registruj se“ (914:28784), „Registruj se imejlom“ (916:31670) i
 // „Resetuj lozinku“ (916:30731). Otvaraju se preko bilo koje stranice sa ?nalog=...
 // „Nova lozinka“ nema u Figmi i složena je od istih delova.
+// Telefon (max-lg:): isti prozor, uži od ekrana, sa poljima i dugmadima preko cele širine.
 // Dugme „Nastavi uz Facebook“ je sakriveno: za MVP je prijava samo mejlom i preko Google-a.
 export type AuthView = "prijava" | "prijava-mejl" | "registracija" | "registracija-mejl" | "lozinka" | "nova-lozinka";
 const VIEWS: AuthView[] = ["prijava", "prijava-mejl", "registracija", "registracija-mejl", "lozinka", "nova-lozinka"];
@@ -62,8 +63,8 @@ export function AuthModal() {
       className="fixed inset-0 z-50 overflow-y-auto bg-black/50"
       onMouseDown={(e) => e.target === e.currentTarget && go(null)}
     >
-      <div role="dialog" aria-modal="true" className="relative mx-auto mb-[40px] mt-[172px] w-[452px] bg-white">
-        <button type="button" onClick={() => go(null)} aria-label="Zatvori" className="absolute left-[416px] top-[20px] size-[16px]">
+      <div role="dialog" aria-modal="true" className="relative mx-auto mb-[40px] mt-[172px] w-[452px] bg-white max-lg:mb-[24px] max-lg:mt-[24px] max-lg:w-[min(452px,calc(100%-24px))]">
+        <button type="button" onClick={() => go(null)} aria-label="Zatvori" className="absolute left-[416px] top-[20px] size-[16px] max-lg:left-auto max-lg:right-[8px] max-lg:top-[8px] max-lg:flex max-lg:size-[40px] max-lg:items-center max-lg:justify-center">
           <Image src="/icons/modal-close.svg" alt="" width={16} height={16} />
         </button>
         {view === "prijava" && (
@@ -92,7 +93,7 @@ function Heading({ title, text, className = "" }: { title: string; text?: string
 
 function Back({ onClick }: { onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className="absolute left-[28px] top-[20px] flex items-center gap-[7px] text-[11px] leading-[0.95] text-black">
+    <button type="button" onClick={onClick} className="absolute left-[28px] top-[20px] flex items-center gap-[7px] text-[11px] leading-[0.95] text-black max-lg:left-[8px] max-lg:top-[8px] max-lg:h-[40px] max-lg:px-[12px] max-lg:text-[13px]">
       <Image src="/icons/chevron-right.svg" alt="" width={4} height={8} className="rotate-180" />
       Nazad
     </button>
@@ -116,7 +117,7 @@ function Field({
 }) {
   const id = useId();
   return (
-    <div className={`relative h-[40px] w-[372px] ${className}`}>
+    <div className={`relative h-[40px] w-[372px] max-lg:h-[44px] max-lg:w-full ${className}`}>
       <input
         id={id}
         type={type}
@@ -125,7 +126,7 @@ function Field({
         autoComplete={autoComplete}
         required
         placeholder=" "
-        className="peer h-full w-full border-[0.5px] border-[#e1e1e1] bg-white px-[13.5px] pt-[2px] text-[12px] text-black focus:border-black focus:outline-none [&:not(:placeholder-shown)]:border-black"
+        className="peer h-full w-full border-[0.5px] border-[#e1e1e1] bg-white px-[13.5px] pt-[2px] text-[12px] text-black max-lg:text-[16px] focus:border-black focus:outline-none [&:not(:placeholder-shown)]:border-black"
       />
       <label
         htmlFor={id}
@@ -158,7 +159,7 @@ function Submit({ children, pending, className = "" }: { children: React.ReactNo
     <button
       type="submit"
       disabled={pending}
-      className={`flex h-[37px] w-[372px] items-center justify-center bg-ink text-[12px] font-bold uppercase leading-[0.95] tracking-[-0.12px] text-white disabled:opacity-60 ${className}`}
+      className={`flex h-[37px] w-[372px] max-lg:h-[44px] max-lg:w-full items-center justify-center bg-ink text-[12px] font-bold uppercase leading-[0.95] tracking-[-0.12px] text-white disabled:opacity-60 ${className}`}
     >
       <span className="trim-cap">{pending ? "Sačekaj…" : children}</span>
     </button>
@@ -211,10 +212,10 @@ function GoogleButton({ onError }: { onError: (msg: string) => void }) {
       type="button"
       onClick={click}
       disabled={pending}
-      className="relative h-[39px] w-[372px] border-[0.5px] border-[#e1e1e1] bg-white disabled:opacity-60"
+      className="relative h-[39px] w-[372px] border-[0.5px] border-[#e1e1e1] bg-white disabled:opacity-60 max-lg:flex max-lg:h-[44px] max-lg:w-full max-lg:items-center max-lg:justify-center max-lg:gap-[10px]"
     >
-      <Image src="/icons/google.svg" alt="" width={17} height={17} className="absolute left-[119.5px] top-[10.5px]" />
-      <span className="trim-cap absolute left-[146px] top-[15px] text-[12px] font-semibold leading-normal text-black">Nastavi uz Google</span>
+      <Image src="/icons/google.svg" alt="" width={17} height={17} className="absolute left-[119.5px] top-[10.5px] max-lg:static" />
+      <span className="trim-cap absolute left-[146px] top-[15px] max-lg:static text-[12px] font-semibold leading-normal text-black">Nastavi uz Google</span>
     </button>
   );
 }
@@ -238,7 +239,7 @@ function Start({
   const selling = useSearchParams().get("posle")?.startsWith("/prodaj") ?? false;
   return (
     <form
-      className="px-[40px] pb-[70px] pt-[70px]"
+      className="px-[40px] max-lg:px-[20px] pb-[70px] pt-[70px]"
       onSubmit={(e) => {
         e.preventDefault();
         onNext();
@@ -297,7 +298,7 @@ function EmailLogin({
   const [pending, start] = useTransition();
   return (
     <form
-      className="px-[40px] pb-[40px] pt-[70px]"
+      className="px-[40px] max-lg:px-[20px] pb-[40px] pt-[70px]"
       onSubmit={(e) => {
         e.preventDefault();
         start(async () => {
@@ -311,11 +312,11 @@ function EmailLogin({
       <Heading title="Prijavi se" text="Prijavi se na svoj Sajam nalog i započni kupovinu, prodaju, konverzaciju i ostalo." />
       <Field label="Imejl adresa" type="email" value={email} onChange={setEmail} autoComplete="email" className="mt-[25px]" />
       <Field label="Lozinka" type="password" value={password} onChange={setPassword} autoComplete="current-password" className="mt-[20px]" />
-      <div className="mt-[20px] flex items-center justify-between">
+      <div className="mt-[20px] flex items-center justify-between max-lg:flex-wrap max-lg:gap-[14px]">
         <Check checked={remember} onChange={setRemember}>
           <span className="trim-cap text-[14px] leading-[0.95] text-black">Ostavi me prijavljenog</span>
         </Check>
-        <Link href={forgotHref} replace scroll={false} className="text-[10px] leading-[0.95] text-black underline">
+        <Link href={forgotHref} replace scroll={false} className="text-[10px] leading-[0.95] text-black underline max-lg:text-[13px]">
           Zaboravljena lozinka?
         </Link>
       </div>
@@ -344,7 +345,7 @@ function EmailSignup({
   const [pending, start] = useTransition();
   return (
     <form
-      className="px-[40px] pb-[63px] pt-[70px]"
+      className="px-[40px] max-lg:px-[20px] pb-[63px] pt-[70px]"
       onSubmit={(e) => {
         e.preventDefault();
         start(async () => {
@@ -380,7 +381,7 @@ function ResetPassword({ email, setEmail, onBack }: { email: string; setEmail: (
   const [pending, start] = useTransition();
   return (
     <form
-      className="px-[40px] pb-[40px] pt-[68px]"
+      className="px-[40px] max-lg:px-[20px] pb-[40px] pt-[68px]"
       onSubmit={(e) => {
         e.preventDefault();
         start(async () => setResult(await sendPasswordReset(email)));
@@ -401,7 +402,7 @@ function NewPassword({ onDone }: { onDone: () => void }) {
   const [pending, start] = useTransition();
   return (
     <form
-      className="px-[40px] pb-[40px] pt-[68px]"
+      className="px-[40px] max-lg:px-[20px] pb-[40px] pt-[68px]"
       onSubmit={(e) => {
         e.preventDefault();
         start(async () => {
