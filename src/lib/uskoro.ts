@@ -64,7 +64,6 @@ export function uskoroHtml() {
       <p class="lead">Sajam otvara vrata za Novu godinu: knjige, muzika, igre, mange, stripovi i oprema na jednom mestu. Prodaj ono što ti više ne treba i pronađi ono što tražiš.</p>
       <div class="links">
         <a class="dark" href="${SOCIAL_LINKS.instagram}" target="_blank" rel="noopener">Prati nas na Instagramu</a>
-        <a class="light" href="${SOCIAL_LINKS.facebook}" target="_blank" rel="noopener">Facebook</a>
       </div>
     </div>
   </section>
