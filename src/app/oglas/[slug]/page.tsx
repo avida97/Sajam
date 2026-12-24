@@ -113,7 +113,7 @@ export default async function ListingPage({ params, searchParams }: Props) {
   const details: Array<[string, React.ReactNode]> = [
     ["Naslov", title],
     ...(!hidden.includes("author") ? [["Autor", l.author ?? empty] as [string, React.ReactNode]] : []),
-    ["Jezik", l.language ?? empty],
+    ...(!hidden.includes("language") ? [["Jezik", l.language ?? empty] as [string, React.ReactNode]] : []),
     ["Žanr", l.genre?.name ?? empty],
     ["Slanje", l.shipping_methods.map((m) => SHIPPING[m]).join(", ") || empty],
     ["Plaćanje", l.payment_methods.map((m) => PAYMENT[m]).join(", ") || empty],
