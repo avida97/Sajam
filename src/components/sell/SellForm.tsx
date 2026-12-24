@@ -5,6 +5,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { IsbnField } from "@/components/sell/IsbnField";
 import { CATEGORIES, HIDDEN_FIELDS, type ItemType } from "@/lib/categories";
+import { toJpeg } from "@/lib/photos";
+import { PhoneUpload } from "@/components/sell/PhoneUpload";
 import { CONDITIONS, type Condition } from "@/lib/conditions";
 import { ConditionLink } from "@/components/product/ConditionLink";
 import { countLabel } from "@/lib/plural";
@@ -519,6 +521,32 @@ function TypeForm({
     if (next.length) setPhotoError(false);
   };
 
+  // Okretanje za 90° u smeru kazaljke (V, 24. 12. 2026): slika se iscrta na platnu i postaje
+  // nova datoteka; kod izmene oglasa stara slika se posle čuvanja briše iz skladišta.
+  const [rotating, setRotating] = useState<number | null>(null);
+  const rotatePhoto = async (i: number) => {
+    const photo = photos[i];
+    if (!photo || rotating !== null) return;
+    setRotating(i);
+    try {
+      const blob: Blob = photo.file ? photo.file : await (await fetch(photo.url)).blob();
+      const out = await toJpeg(blob, { rotate: true });
+      if (!out) return;
+      const file = new File([out], `fotografija-${i + 1}.jpg`, { type: "image/jpeg" });
+      setPhotos((p) =>
+        p.map((x, j) => {
+          if (j !== i) return x;
+          if (x.file) URL.revokeObjectURL(x.url);
+          return { file, url: URL.createObjectURL(file), fromDb: x.fromDb };
+        }),
+      );
+    } catch {
+      setNotice("Fotografija nije okrenuta. Pokušaj ponovo.");
+    } finally {
+      setRotating(null);
+    }
+  };
+
   const removePhoto = (i: number) => {
     if (photos[i].file) URL.revokeObjectURL(photos[i].url);
     setPhotos((p) => p.filter((_, j) => j !== i));
@@ -536,8 +564,8 @@ function TypeForm({
       "stanje",
       "naziv",
       !hidden.includes("author") && "autor",
-      "jezik",
-      langOther && "jezik_drugo",
+      !hidden.includes("language") && "jezik",
+      !hidden.includes("language") && langOther && "jezik_drugo",
       // Opis je obavezan (odluka V 11. 11. 2026): kupac mora da zna šta tačno kupuje.
       "opis",
     ];
@@ -636,7 +664,7 @@ function TypeForm({
       title,
       author: hidden.includes("author") ? null : text("autor"),
       isbn: hidden.includes("isbn") ? null : isbnRaw,
-      language: langOther ? text("jezik_drugo") : text("jezik"),
+      language: hidden.includes("language") ? null : langOther ? text("jezik_drugo") : text("jezik"),
       page_count:
         hidden.includes("page_count") || !pages ? null : Number(pages),
       publisher: hidden.includes("publisher") ? null : text("izdavac"),
@@ -980,6 +1008,22 @@ function TypeForm({
                     )}
                     <button
                       type="button"
+                      onClick={() => rotatePhoto(i)}
+                      disabled={rotating !== null}
+                      aria-label="Okreni fotografiju"
+                      title="Okreni fotografiju"
+                      className="absolute right-[34px] top-[6px] flex size-[22px] items-center justify-center rounded-full bg-white disabled:opacity-60"
+                    >
+                      <Image
+                        src="/icons/rotate.svg"
+                        alt=""
+                        width={12}
+                        height={12}
+                        className={rotating === i ? "animate-spin" : ""}
+                      />
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => removePhoto(i)}
                       aria-label="Ukloni fotografiju"
                       className="absolute right-[6px] top-[6px] flex size-[22px] items-center justify-center rounded-full bg-white"
@@ -1015,6 +1059,20 @@ function TypeForm({
             );
           })}
         </div>
+        <PhoneUpload
+          signedIn={signedIn}
+          slotsLeft={PHOTO_SLOTS.length - photos.length}
+          onPhoto={(file) => {
+            setPhotos((p) =>
+              p.length >= PHOTO_SLOTS.length ? p : [...p, { file, url: URL.createObjectURL(file) }],
+            );
+            setPhotoError(false);
+          }}
+          onNeedLogin={() => {
+            saveDraft();
+            router.replace(`${pathname}?nalog=prijava&posle=${encodeURIComponent(pathname)}`, { scroll: false });
+          }}
+        />
       </Section>
 
       <div className="mt-[60px] grid grid-cols-[306px_306px] max-lg:grid-cols-1 gap-x-[24px] gap-y-[24px]">
@@ -1041,29 +1099,31 @@ function TypeForm({
             />
           </Field>
         )}
-        <Field label="Jezik">
-          <Select
-            name="jezik"
-            placeholder="Izaberi jezik"
-            options={[
-              ...LANGUAGES.map((l) => ({
-                value: l as string,
-                label: l as string,
-              })),
-              { value: "drugo", label: "Drugo" },
-            ]}
-            onChange={(v) => setLangOther(v === "drugo")}
-          />
-          {langOther && (
-            <input
-              name="jezik_drugo"
-              autoFocus
-              placeholder="Upiši jezik, npr. Nemački"
-              maxLength={40}
-              className={`${inputCls} mt-[10px]`}
+        {!hidden.includes("language") && (
+          <Field label="Jezik">
+            <Select
+              name="jezik"
+              placeholder="Izaberi jezik"
+              options={[
+                ...LANGUAGES.map((l) => ({
+                  value: l as string,
+                  label: l as string,
+                })),
+                { value: "drugo", label: "Drugo" },
+              ]}
+              onChange={(v) => setLangOther(v === "drugo")}
             />
-          )}
-        </Field>
+            {langOther && (
+              <input
+                name="jezik_drugo"
+                autoFocus
+                placeholder="Upiši jezik, npr. Nemački"
+                maxLength={40}
+                className={`${inputCls} mt-[10px]`}
+              />
+            )}
+          </Field>
+        )}
         {!hidden.includes("page_count") && (
           <Field label="Broj stranica" optional>
             <div className="relative">
