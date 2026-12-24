@@ -128,16 +128,17 @@ export default async function ListingPage({ params, searchParams }: Props) {
     ["ID oglasa", String(l.id)],
   ];
 
-  // Posle objave novog oglasa (/prodaj šalje ?objavljeno=1) prodavac odmah može da objavi sledeći.
+  // Na svom oglasu prodavac uvek ima „Objavi sledeći oglas“ (V, 24. 12. 2026); odmah posle
+  // objave (/prodaj šalje ?objavljeno=1) traka kaže da je oglas objavljen.
   const justPublished = own && (await searchParams).objavljeno === "1";
 
   return (
     <>
       {!l.placeholder && !own && <ViewCounter listingId={l.id} />}
-      {justPublished && (
+      {own && !l.placeholder && (
         <div role="status" className="border-b border-[#e5e5e5] bg-white">
           <div className="mx-auto flex max-w-site items-center justify-between gap-[16px] px-[72px] py-[14px] max-lg:flex-col max-lg:items-stretch max-lg:px-[16px]">
-            <p className="text-[13px] font-semibold">Oglas je objavljen.</p>
+            <p className="text-[13px] font-semibold">{justPublished ? "Oglas je objavljen." : "Ovo je tvoj oglas."}</p>
             <div className="flex gap-[10px] max-lg:flex-col">
               <MainButton href="/prodaj" size="md">Objavi sledeći oglas</MainButton>
               <MainButton href="/moji-oglasi" variant="light" size="md">Moji oglasi</MainButton>
