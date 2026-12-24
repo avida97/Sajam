@@ -130,10 +130,12 @@ const inputCls =
   "sell-field h-[36px] w-[306px] border border-[#dfdfdf] bg-white px-[16px] text-[14px] max-lg:h-[42px] max-lg:w-full max-lg:text-[16px] leading-[16px] text-black placeholder:text-[#71717a] focus:border-black focus:outline-none";
 
 // Nacrt oglasa dok se neprijavljen prodavac prijavljuje (V, 24. 12. 2026): Google prijava i
-// potvrda registracije napuštaju stranicu, pa se upisano čuva u sessionStorage ovog taba.
+// potvrda registracije (link iz imejla otvara nov tab) napuštaju stranicu, pa se upisano čuva
+// u localStorage, najduže jedan dan.
 // Fotografije pregledač ne može da sačuva, one se biraju ponovo.
 const DRAFT_KEY = "sajam-nacrt-oglasa";
 type Draft = {
+  at: number;
   type: ItemType;
   fields: Record<string, string>;
   price: string;
@@ -147,8 +149,11 @@ type Draft = {
 };
 function readDraft(): Draft | null {
   try {
-    const raw = sessionStorage.getItem(DRAFT_KEY);
-    return raw ? (JSON.parse(raw) as Draft) : null;
+    const raw = localStorage.getItem(DRAFT_KEY);
+    const d = raw ? (JSON.parse(raw) as Draft) : null;
+    if (d && Date.now() - (d.at ?? 0) < 86_400_000) return d;
+    localStorage.removeItem(DRAFT_KEY);
+    return null;
   } catch {
     return null;
   }
@@ -443,9 +448,9 @@ function TypeForm({
     new FormData(form).forEach((v, k) => {
       if (typeof v === "string") fields[k] = v;
     });
-    const draft: Draft = { type, fields, price, priceFixed, shipping, payment, summary, bundle, bundleOther, langOther };
+    const draft: Draft = { at: Date.now(), type, fields, price, priceFixed, shipping, payment, summary, bundle, bundleOther, langOther };
     try {
-      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
     } catch {}
   };
 
@@ -455,7 +460,7 @@ function TypeForm({
     if (editing) return;
     const d = readDraft();
     if (!d || d.type !== type) return;
-    sessionStorage.removeItem(DRAFT_KEY);
+    localStorage.removeItem(DRAFT_KEY);
     setPrice(d.price);
     setPriceFixed(d.priceFixed);
     setShipping(d.shipping);
