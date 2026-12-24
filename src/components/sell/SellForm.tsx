@@ -725,7 +725,31 @@ function TypeForm({
         </div>
       </div>
 
-      <Section title="Detalji proizvoda" className="mt-[70px] max-lg:mt-[40px]" gap={36}>
+      {/* ISBN je prvi korak (V, 24. 12. 2026): skeniran bar-kod sam popuni naziv, autora,
+          kategoriju, žanr i naslovnu, pa ostaje manje kucanja. */}
+      {!hidden.includes("isbn") && (
+        <Section
+          title="Skeniraj bar-kod"
+          hint="Skeniraj bar-kod sa poleđine ili upiši ISBN, i Sajam će sam popuniti naziv, autora, kategoriju i ostale podatke. Ako ga nemaš, samo nastavi dalje."
+          className="mt-[70px] max-lg:mt-[40px]"
+          gap={28}
+        >
+          <Field
+            label="ISBN"
+            info="ISBN je broj od 10 ili 13 cifara koji stoji iznad bar-koda na poleđini, ili na prvim stranama (npr. 978-86-10-02436-4). Upiši ga ili ga skeniraj dugmetom Skeniraj, i Sajam će sam popuniti podatke."
+          >
+            <div className="w-[306px] max-lg:w-full">
+              <IsbnField className={inputCls} onPick={pickBook} />
+            </div>
+          </Field>
+        </Section>
+      )}
+
+      <Section
+        title="Detalji proizvoda"
+        className={hidden.includes("isbn") ? "mt-[70px] max-lg:mt-[40px]" : "mt-[60px]"}
+        gap={36}
+      >
         <div
           key={type}
           className="grid grid-cols-[306px_306px] max-lg:grid-cols-1 gap-x-[24px] gap-y-[18px]"
@@ -936,14 +960,6 @@ function TypeForm({
               enabled={isBook}
               onPick={pickBook}
             />
-          </Field>
-        )}
-        {!hidden.includes("isbn") && (
-          <Field
-            label="ISBN"
-            info="ISBN je broj od 10 ili 13 cifara koji stoji iznad bar-koda na poleđini knjige, ili na prvim stranama (npr. 978-86-10-02436-4). Upiši ga ili ga skeniraj dugmetom Skeniraj, i Sajam će sam popuniti podatke o knjizi."
-          >
-            <IsbnField className={inputCls} onPick={pickBook} />
           </Field>
         )}
         <Field label="Jezik">
