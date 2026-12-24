@@ -248,7 +248,7 @@ function Start({
         title={selling ? "Prijavi se da objaviš oglas" : "Drago nam je što si tu!"}
         text={
           selling
-            ? "Prijavi se ili napravi nalog da objaviš oglas."
+            ? "Prijavi se ili napravi nalog da objaviš oglas. Sve što je upisano u formu ostaje sačuvano."
             : login
             ? "Prijavi se da pišeš prodavcima, čuvaš omiljene proizvode i objavljuješ oglase."
             : "Registruj se da pišeš prodavcima, čuvaš omiljene proizvode i objavljuješ oglase."
