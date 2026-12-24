@@ -90,10 +90,11 @@ export const ABOUT_LINKS = [
 ];
 
 // Polja forme koja nemaju smisla za određeni tip proizvoda (odluka 10. 11. 2026).
-export const HIDDEN_FIELDS: Record<ItemType, Array<"author" | "isbn" | "page_count" | "publisher">> = {
+export const HIDDEN_FIELDS: Record<ItemType, Array<"author" | "isbn" | "page_count" | "publisher" | "language">> = {
   knjiga: [],
   manga_strip: [],
   muzika: ["isbn", "page_count"],
-  igra: ["author", "isbn", "page_count"],
+  // Igre bez jezika (V, 24. 12. 2026).
+  igra: ["author", "isbn", "page_count", "language"],
   oprema: ["author", "isbn", "page_count", "publisher"],
 };
