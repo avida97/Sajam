@@ -7,6 +7,7 @@ import { HeartButton } from "@/components/catalog/HeartButton";
 import { ViewCounter } from "@/components/product/ViewCounter";
 import Image from "next/image";
 import Link from "next/link";
+import { MainButton } from "@/components/ui/MainButton";
 import { notFound } from "next/navigation";
 import { ProductCarousel } from "@/components/catalog/ProductCarousel";
 import { ConditionLink } from "@/components/product/ConditionLink";
@@ -18,7 +19,7 @@ import { CONDITIONS } from "@/lib/conditions";
 import { formatRsd, listingHref, parseListingId } from "@/lib/listings/params";
 import { getListing, getOtherOffers, getSellerListings, getSimilarListings } from "@/lib/listings/query";
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ objavljeno?: string }> };
 
 const SHIPPING = Object.fromEntries(SHIPPING_OPTIONS.map((o) => [o.value, o.label])) as Record<string, string>;
 const PAYMENT = Object.fromEntries(PAYMENT_OPTIONS.map((o) => [o.value, o.label])) as Record<string, string>;
@@ -74,7 +75,7 @@ const fmtDate = (iso: string) => {
 // Stranica proizvoda po Figmi („Product Page“ 575:12070). Po odluci za MVP nema korpe
 // ni ponuda: „Stavi u korpu“, „Pošalji ponudu“, „2 ponude u toku“ i plaćanje na rate su sakriveni,
 // a glavno dugme je „Pitaj prodavca“ (poruke).
-export default async function ListingPage({ params }: Props) {
+export default async function ListingPage({ params, searchParams }: Props) {
   const l = await load((await params).slug);
   const category = CATEGORIES.find((c) => c.slug === l.categorySlug);
   if (!category) notFound();
@@ -127,9 +128,23 @@ export default async function ListingPage({ params }: Props) {
     ["ID oglasa", String(l.id)],
   ];
 
+  // Posle objave novog oglasa (/prodaj šalje ?objavljeno=1) prodavac odmah može da objavi sledeći.
+  const justPublished = own && (await searchParams).objavljeno === "1";
+
   return (
     <>
       {!l.placeholder && !own && <ViewCounter listingId={l.id} />}
+      {justPublished && (
+        <div role="status" className="border-b border-[#e5e5e5] bg-white">
+          <div className="mx-auto flex max-w-site items-center justify-between gap-[16px] px-[72px] py-[14px] max-lg:flex-col max-lg:items-stretch max-lg:px-[16px]">
+            <p className="text-[13px] font-semibold">Oglas je objavljen.</p>
+            <div className="flex gap-[10px] max-lg:flex-col">
+              <MainButton href="/prodaj" size="md">Objavi sledeći oglas</MainButton>
+              <MainButton href="/moji-oglasi" variant="light" size="md">Moji oglasi</MainButton>
+            </div>
+          </div>
+        </div>
+      )}
       {/* Hero: galerija levo, siva kolona sa podacima desno */}
       <section className="relative mx-auto h-[838px] max-w-site max-lg:flex max-lg:h-auto max-lg:flex-col">
         <div className="absolute inset-y-0 left-1/2 w-1/2 bg-[#f5f6f8] max-lg:hidden" />
