@@ -60,7 +60,9 @@ const DESCRIPTIONS: Record<string, string[]> = {
   ],
 };
 
-const HEADINGS: Record<string, { description: string; cta: string }> = {
+// Slika desno u meniju vodi na „Postavi oglas“ kad tekst poziva na prodaju, a na kategoriju
+// kad poziva na razgledanje (V, 24. 12. 2026: Mange i stripovi).
+const HEADINGS: Record<string, { description: string; cta: string; browse?: boolean }> = {
   knjige: {
     description: "Naslovi za sve uzraste i interesovanja",
     cta: "Pretvori pročitane knjige u novac",
@@ -76,6 +78,7 @@ const HEADINGS: Record<string, { description: string; cta: string }> = {
   "mange-i-stripovi": {
     description: "Od popularnih serijala do ređih izdanja",
     cta: "Mange i stripovi koji čekaju novog čitaoca",
+    browse: true,
   },
   oprema: {
     description: "Oprema za muziku, igre i čitanje",
@@ -130,7 +133,7 @@ const categoryPanels: MenuPanel[] = CATEGORIES.map((cat) => {
       return { href: `/${cat.slug}/${s.slug}`, name: s.name, description: s.description };
     }),
     ctaText: HEADINGS[cat.slug].cta,
-    ctaHref: "/prodaj",
+    ctaHref: HEADINGS[cat.slug].browse ? `/${cat.slug}` : "/prodaj",
     image: `/images/nav/${cat.slug}.jpg`,
   };
 });
