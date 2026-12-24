@@ -4,7 +4,7 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { IsbnField } from "@/components/sell/IsbnField";
-import { CATEGORIES, HIDDEN_FIELDS, type ItemType } from "@/lib/categories";
+import { CATEGORIES, COLLECTIBLE_SUBCATEGORIES, HIDDEN_FIELDS, type ItemType } from "@/lib/categories";
 import { toJpeg } from "@/lib/photos";
 import { PhoneUpload } from "@/components/sell/PhoneUpload";
 import { CONDITIONS, type Condition } from "@/lib/conditions";
@@ -40,6 +40,7 @@ export type EditListing = {
   values: Record<string, string>;
   price: string;
   priceFixed: boolean | null;
+  collectible?: boolean;
   shipping: ShippingMethod[];
   payment: PaymentMethod[];
   images: Array<{ path: string; url: string }>;
@@ -142,6 +143,7 @@ type Draft = {
   fields: Record<string, string>;
   price: string;
   priceFixed: boolean | null;
+  collectible?: boolean;
   shipping: ShippingMethod[];
   payment: PaymentMethod[];
   summary: string;
@@ -241,6 +243,8 @@ function TypeForm({
     editing?.priceFixed ?? null,
   );
   const [fixedError, setFixedError] = useState(false);
+  // Kolekcionarsko izdanje je oznaka uz kategoriju (V, 24. 12. 2026).
+  const [collectible, setCollectible] = useState(editing?.collectible ?? false);
   const fixedRef = useRef<HTMLFieldSetElement>(null);
   const [shipping, setShipping] = useState<ShippingMethod[]>(
     editing?.shipping ?? lastChoices?.shipping ?? [],
@@ -450,7 +454,7 @@ function TypeForm({
     new FormData(form).forEach((v, k) => {
       if (typeof v === "string") fields[k] = v;
     });
-    const draft: Draft = { at: Date.now(), type, fields, price, priceFixed, shipping, payment, summary, bundle, bundleOther, langOther };
+    const draft: Draft = { at: Date.now(), type, fields, price, priceFixed, collectible, shipping, payment, summary, bundle, bundleOther, langOther };
     try {
       localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
     } catch {}
@@ -465,6 +469,7 @@ function TypeForm({
     localStorage.removeItem(DRAFT_KEY);
     setPrice(d.price);
     setPriceFixed(d.priceFixed);
+    setCollectible(!!d.collectible);
     setShipping(d.shipping);
     setPayment(d.payment);
     setSummary(d.summary);
@@ -680,6 +685,7 @@ function TypeForm({
       summary: type === "knjiga" ? summary.trim() || null : null,
       price_rsd: priceNum,
       price_fixed: priceFixed,
+      collectible,
       city: text("grad"),
       shipping_methods: shipping,
       payment_methods: payment,
@@ -882,10 +888,16 @@ function TypeForm({
             name="potkategorija"
             placeholder="Kategorija"
             required
-            options={category.subcategories.map((s) => ({
-              value: s.slug,
-              label: s.name,
-            }))}
+            options={category.subcategories
+              .filter(
+                (s) =>
+                  !COLLECTIBLE_SUBCATEGORIES.has(s.slug) ||
+                  editing?.values.potkategorija === s.slug,
+              )
+              .map((s) => ({
+                value: s.slug,
+                label: s.name,
+              }))}
           />
           {genres.length > 0 ? (
             <Select
@@ -981,6 +993,27 @@ function TypeForm({
               <ConditionLink label="Šta znači koje stanje?" />
             </p>
           </div>
+          <button
+            type="button"
+            role="checkbox"
+            aria-checked={collectible}
+            onClick={() => setCollectible((c) => !c)}
+            className="col-span-2 flex items-start gap-[10px] text-left max-lg:col-span-1"
+          >
+            <Image
+              src={collectible ? "/icons/check-yes.svg" : "/icons/check-no.svg"}
+              alt=""
+              width={19}
+              height={19}
+              className="mt-[1px] shrink-0"
+            />
+            <span>
+              <span className="block text-[14px] font-medium text-black">Kolekcionarsko izdanje</span>
+              <span className="mt-[4px] block text-[13px] leading-[1.4] text-[#737373]">
+                Retko, limitirano ili posebno izdanje. Proizvod se prikazuje i među kolekcionarskim izdanjima.
+              </span>
+            </span>
+          </button>
         </div>
       </Section>
 

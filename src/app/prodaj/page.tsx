@@ -70,6 +70,7 @@ export default async function ProdajPage({ searchParams }: Props) {
         },
         price: String(l.price_rsd),
         priceFixed: l.price_fixed,
+        collectible: l.collectible,
         shipping: l.shipping_methods,
         payment: l.payment_methods,
         images: [...(l.images ?? [])]

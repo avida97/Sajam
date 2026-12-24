@@ -119,6 +119,7 @@ export default async function ListingPage({ params, searchParams }: Props) {
     ["Plaćanje", l.payment_methods.map((m) => PAYMENT[m]).join(", ") || empty],
     ["Stanje", l.condition_note ?? condition.label],
     ...(priceNote ? [["Cena", priceNote] as [string, React.ReactNode]] : []),
+    ...(l.collectible ? [["Izdanje", "Kolekcionarsko"] as [string, React.ReactNode]] : []),
   ];
   // Tehnički podaci idu na kraj liste, sivim slovima, da se ne ističu.
   const minor: Array<[string, string]> = [
