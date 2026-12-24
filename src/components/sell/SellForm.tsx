@@ -648,7 +648,7 @@ function TypeForm({
       return;
     }
 
-    router.push(listingHref({ id: listing.id, title }));
+    router.push(`${listingHref({ id: listing.id, title })}${editing ? "" : "?objavljeno=1"}`);
     router.refresh();
   };
 
