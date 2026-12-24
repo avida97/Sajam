@@ -547,6 +547,12 @@ function TypeForm({
     }
   };
 
+  // Izmena oglasa: X gore i „Odustani“ dole vraćaju nazad bez čuvanja (V, 24. 12. 2026).
+  const cancelEdit = () => {
+    if (window.history.length > 1) router.back();
+    else router.push("/moji-oglasi");
+  };
+
   const removePhoto = (i: number) => {
     if (photos[i].file) URL.revokeObjectURL(photos[i].url);
     setPhotos((p) => p.filter((_, j) => j !== i));
@@ -776,7 +782,18 @@ function TypeForm({
       }}
       className="mx-auto flex w-[636px] flex-col pb-[80px] pt-[80px] max-lg:w-full max-lg:px-[16px] max-lg:pb-[56px] max-lg:pt-[32px]"
     >
-      <div className="text-center text-black">
+      <div className="relative text-center text-black">
+        {editing && (
+          <button
+            type="button"
+            onClick={cancelEdit}
+            aria-label="Odustani od izmena"
+            title="Odustani"
+            className="absolute -top-[8px] right-0 flex size-[32px] items-center justify-center"
+          >
+            <Image src="/icons/close.svg" alt="" width={15} height={15} />
+          </button>
+        )}
         <h1 className="trim-cap font-serif text-[32px] font-medium italic leading-[0.95] tracking-[-0.32px]">
           {editing ? "Izmeni oglas" : "Postavi oglas"}
         </h1>
@@ -1332,6 +1349,16 @@ function TypeForm({
           <p role="status" className="text-[13px] leading-[1.4] text-[#52525b]">
             {notice}
           </p>
+        )}
+        {editing && (
+          <button
+            type="button"
+            onClick={cancelEdit}
+            disabled={publishing}
+            className="flex h-[37px] shrink-0 items-center justify-center border border-black bg-white px-[19px] text-[12px] font-bold uppercase leading-[0.95] tracking-[-0.12px] text-black disabled:opacity-60"
+          >
+            <span className="trim-cap">Odustani</span>
+          </button>
         )}
         <button
           type="submit"
