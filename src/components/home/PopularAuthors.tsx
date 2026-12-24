@@ -6,8 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { MainButton } from "@/components/ui/MainButton";
 
 // „Najpopularniji autori“ (Figma 412:13218): 8 autora po strani.
-// Spisak se računa iz baze (getPopularAuthorsFromDb); dok nema bar 8 autora sa oglasima,
-// prikazuje se spisak iz dizajna (src/lib/authors.ts).
+// Spisak se računa iz baze (getPopularAuthorsFromDb), samo autori sa aktivnim oglasom.
 // Strane se menjaju crticama, strelicama (kao u „Trenutno u trendu“), prevlačenjem prstom
 // ili mišem i strelicama na tastaturi (odluka V 11. 11. 2026).
 const PER_PAGE = 8;
