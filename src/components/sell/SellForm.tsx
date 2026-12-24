@@ -1322,7 +1322,7 @@ function TypeForm({
             ))}
           </fieldset>
         </div>
-        <p className="-mt-[16px] text-[12px] leading-[1.4] text-[#737373] max-lg:mt-0">
+        <p className="mt-[10px] text-[12px] leading-[1.4] text-[#737373] max-lg:mt-0">
           Ako izabereš Ne, kupci mogu da predlože drugu cenu.
         </p>
       </Section>
