@@ -134,6 +134,8 @@ type SellFormProps = {
   signedIn: boolean;
   editing?: EditListing | null;
   defaultCity?: string | null;
+  // Slanje i plaćanje iz poslednjeg oglasa prodavca: nov oglas ih dobija unapred čekirane.
+  lastChoices?: { shipping: ShippingMethod[]; payment: PaymentMethod[] } | null;
 };
 
 // Svaka kategorija ima svoju formu (odluka V 11. 11. 2026): prelazak na drugu kategoriju
@@ -180,6 +182,7 @@ function TypeForm({
   signedIn,
   editing,
   defaultCity,
+  lastChoices,
   type,
   setType,
 }: SellFormProps & { type: ItemType; setType: (t: ItemType) => void }) {
@@ -203,10 +206,10 @@ function TypeForm({
   const [fixedError, setFixedError] = useState(false);
   const fixedRef = useRef<HTMLFieldSetElement>(null);
   const [shipping, setShipping] = useState<ShippingMethod[]>(
-    editing?.shipping ?? [],
+    editing?.shipping ?? lastChoices?.shipping ?? [],
   );
   const [payment, setPayment] = useState<PaymentMethod[]>(
-    editing?.payment ?? [],
+    editing?.payment ?? lastChoices?.payment ?? [],
   );
   const [shipError, setShipError] = useState(false);
   const shipRef = useRef<HTMLDivElement>(null);

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { SellForm, type EditListing, type SellRefs } from "@/components/sell/SellForm";
 import type { ItemType } from "@/lib/categories";
+import type { PaymentMethod, ShippingMethod } from "@/lib/shipping";
 import { listingImageUrl } from "@/lib/listings/db";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
@@ -17,6 +18,8 @@ export default async function ProdajPage({ searchParams }: Props) {
   const { izmeni } = await searchParams;
   let refs: SellRefs | null = null;
   let editing: EditListing | null = null;
+  let lastChoices: { shipping: ShippingMethod[]; payment: PaymentMethod[] } | null = null;
+  let lastCity: string | null = null;
   const user = await getCurrentUser();
 
   if (isSupabaseConfigured) {
@@ -73,7 +76,28 @@ export default async function ProdajPage({ searchParams }: Props) {
           .sort((a, b) => a.position - b.position)
           .map((i) => ({ path: i.path, url: listingImageUrl(i.path) })),
       };
+    } else if (user) {
+      // Nov oglas: slanje, plaćanje i grad kao u poslednjem oglasu (V, 24. 12. 2026), da se ne biraju svaki put.
+      const { data: last } = await supabase
+        .from("listings")
+        .select("shipping_methods, payment_methods, city")
+        .eq("seller_id", user.id)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (last) {
+        lastChoices = { shipping: last.shipping_methods, payment: last.payment_methods };
+        lastCity = last.city;
+      }
     }
   }
-  return <SellForm refs={refs} signedIn={!!user} editing={editing} defaultCity={user?.profile?.city ?? null} />;
+  return (
+    <SellForm
+      refs={refs}
+      signedIn={!!user}
+      editing={editing}
+      defaultCity={user?.profile?.city ?? lastCity}
+      lastChoices={lastChoices}
+    />
+  );
 }
