@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { BUNDLE_RANGES } from "@/lib/genres";
+import { COLLECTIBLE_SUBCATEGORIES } from "@/lib/categories";
 import { loadDbListings } from "./db";
 import { PLACEHOLDER_LISTINGS } from "./placeholder";
 import { foldName, getTrendingScores } from "./popularity";
@@ -22,7 +23,11 @@ async function available(): Promise<CatalogListing[]> {
 
 function inScope(l: CatalogListing, f: ListingFilters) {
   if (f.category && l.categorySlug !== f.category) return false;
-  if (f.subcategory && l.subcategorySlug !== f.subcategory) return false;
+  if (f.subcategory) {
+    if (COLLECTIBLE_SUBCATEGORIES.has(f.subcategory)) {
+      if (!l.collectible && l.subcategorySlug !== f.subcategory) return false;
+    } else if (l.subcategorySlug !== f.subcategory) return false;
+  }
   if (f.q) {
     // Svaka reč iz pretrage mora da se nađe u naslovu, autoru, izdavaču ili ISBN-u,
     // bez obzira na velika slova i kvačice („andric“ nalazi „Andrić“).

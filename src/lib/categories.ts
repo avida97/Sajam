@@ -98,3 +98,7 @@ export const HIDDEN_FIELDS: Record<ItemType, Array<"author" | "isbn" | "page_cou
   igra: ["author", "isbn", "page_count", "language"],
   oprema: ["author", "isbn", "page_count", "publisher"],
 };
+
+// Podkategorije koje su zapravo oznaka „Kolekcionarsko izdanje“ (odluka V 24. 12. 2026):
+// u formi se ne biraju, a njihova strana prikazuje sve označene proizvode iz te grupe.
+export const COLLECTIBLE_SUBCATEGORIES = new Set(["kolekcionarska-izdanja", "kolekcionarski"]);
