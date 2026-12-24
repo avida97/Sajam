@@ -129,6 +129,31 @@ const PHOTO_SLOTS = [
 const inputCls =
   "sell-field h-[36px] w-[306px] border border-[#dfdfdf] bg-white px-[16px] text-[14px] max-lg:h-[42px] max-lg:w-full max-lg:text-[16px] leading-[16px] text-black placeholder:text-[#71717a] focus:border-black focus:outline-none";
 
+// Nacrt oglasa dok se neprijavljen prodavac prijavljuje (V, 24. 12. 2026): Google prijava i
+// potvrda registracije napuštaju stranicu, pa se upisano čuva u sessionStorage ovog taba.
+// Fotografije pregledač ne može da sačuva, one se biraju ponovo.
+const DRAFT_KEY = "sajam-nacrt-oglasa";
+type Draft = {
+  type: ItemType;
+  fields: Record<string, string>;
+  price: string;
+  priceFixed: boolean | null;
+  shipping: ShippingMethod[];
+  payment: PaymentMethod[];
+  summary: string;
+  bundle: string;
+  bundleOther: boolean;
+  langOther: boolean;
+};
+function readDraft(): Draft | null {
+  try {
+    const raw = sessionStorage.getItem(DRAFT_KEY);
+    return raw ? (JSON.parse(raw) as Draft) : null;
+  } catch {
+    return null;
+  }
+}
+
 type SellFormProps = {
   refs: SellRefs | null;
   signedIn: boolean;
@@ -148,6 +173,11 @@ export function SellForm({ editing, ...rest }: SellFormProps) {
     setType(t);
     setVisited((v) => (v.includes(t) ? v : [...v, t]));
   };
+  useEffect(() => {
+    const t = !editing ? readDraft()?.type : undefined;
+    if (t && t !== type) choose(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return (
     <>
       {visited.map((t) => (
@@ -361,6 +391,7 @@ function TypeForm({
       return;
     }
     if (!signedIn) {
+      saveDraft();
       router.replace(
         `${pathname}?nalog=prijava&posle=${encodeURIComponent(pathname)}`,
         { scroll: false },
@@ -404,6 +435,47 @@ function TypeForm({
       photosRef.current.forEach((p) => p.file && URL.revokeObjectURL(p.url)),
     [],
   );
+
+  const saveDraft = () => {
+    const form = formRef.current;
+    if (!form || editing) return;
+    const fields: Record<string, string> = {};
+    new FormData(form).forEach((v, k) => {
+      if (typeof v === "string") fields[k] = v;
+    });
+    const draft: Draft = { type, fields, price, priceFixed, shipping, payment, summary, bundle, bundleOther, langOther };
+    try {
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    } catch {}
+  };
+
+  // Posle prijave forma se vrati onakva kakva je bila (bez fotografija).
+  const [restored, setRestored] = useState<Record<string, string> | null>(null);
+  useEffect(() => {
+    if (editing) return;
+    const d = readDraft();
+    if (!d || d.type !== type) return;
+    sessionStorage.removeItem(DRAFT_KEY);
+    setPrice(d.price);
+    setPriceFixed(d.priceFixed);
+    setShipping(d.shipping);
+    setPayment(d.payment);
+    setSummary(d.summary);
+    setBundle(d.bundle);
+    setBundleOther(d.bundleOther);
+    setLangOther(d.langOther);
+    setRestored(d.fields);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    const form = formRef.current;
+    if (!restored || !form) return;
+    for (const [name, value] of Object.entries(restored)) {
+      const el = form.elements.namedItem(name);
+      if (el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement)
+        el.value = value;
+    }
+  }, [restored]);
 
   // Izmena oglasa: polja se popune iz baze kad se forma prikaže.
   useEffect(() => {
@@ -509,7 +581,8 @@ function TypeForm({
       return;
     }
     if (!signedIn) {
-      // Prijava se otvara preko ove stranice, pa popunjena forma i fotografije ostaju.
+      // Prijava se otvara preko ove stranice; upisano se čuva i za Google prijavu (nacrt).
+      saveDraft();
       router.replace(
         `${pathname}?nalog=prijava&posle=${encodeURIComponent(pathname)}`,
         { scroll: false },
@@ -540,6 +613,7 @@ function TypeForm({
     if (!user) {
       setPublishing(false);
       setNotice(null);
+      saveDraft();
       router.replace(
         `${pathname}?nalog=prijava&posle=${encodeURIComponent(pathname)}`,
         { scroll: false },
